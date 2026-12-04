@@ -1,0 +1,31 @@
+﻿row_id,user_text,tool_name,removed_keys,value_stated_by_user (y/n)
+gen_08254,أريد توقعات الطقس في الجزائر للخمس أيام المقبلة,get_weather,country,y
+gen_25008,وش الأدوية اللي عندكم لعلاج الضغط؟,search_medications,country,n
+gen_21793,أبي فندق في مكة من ١ يناير إلى ٥ يناير لشخصين,search_hotels,stars,n
+gen_04331,أبي أحجز موعد عند دكتور أنف وأذن وحنجرة في جدة.,book_doctor_appointment,"date, doctor_name",n
+gen_23484,كيف حالة الطقس في القاهرة اليوم؟,get_weather,country,n
+gen_26535,احتاج إلى فندق في القاهرة من 1 ديسمبر إلى 10 ديسمبر لضيوف.,search_hotels,stars,n
+gen_42115,ابي اعرف الجو في الكويت لمدة ثلاث ايام,get_weather,country,y
+gen_35139,عندي تأشيرة رقمها 22334455، بغيت أعرف حالتها,check_visa_status,"passport_number, nationality",n
+gen_35080,كم جمرك على ساعة ذكية قيمتها 1500 ريال؟,calculate_customs,currency,y
+gen_35483,ما هي حالة الإقامة برقم ٧٨٩٠١٢٣٤؟,check_iqama_status,border_number,n
+gen_26718,ما هو اتجاه القبلة في الرياض؟,get_qibla_direction,"latitude, longitude",n
+gen_07275,أريد حجز موعد طبيب قلب في جدة غداً.,book_doctor_appointment,doctor_name,n
+gen_16842,أرجو إيجاد فنادق في الرياض من ١ حتى ٤ فبراير لثلاثة أشخاص,search_hotels,stars,n
+gen_34945,وين ألقى بنادول في جدة؟,search_medications,country,n
+gen_24111,أرغب في معرفة حالة تأشيرتي رقم 5566778899,check_visa_status,"passport_number, nationality",n
+gen_14079,أبي أحسب مكافأة نهاية الخدمة، الراتب ٥٠٠٠ يال و سنوات الخدمة ١٠ سنوات ونوع إنهاء الخدمة استقالة,calculate_end_of_service,country,n
+gen_15811,كيف الجو في أبوظبي اليوم؟,get_weather,country,n
+gen_32795,أبغى أعرف حالة الطقس في الكويت لمدة ثلاث أيام,get_weather,country,y
+gen_04522,أريد مقارنة أسعار هاتف سامسونج جالاكسي S21 في مصر والسعودية,compare_prices,category,n
+gen_30296,بغيت أعرف أسعار التليفونات في الكويت والسعودية,compare_prices,category,y
+gen_21096,ما هي توقعات الطقس للأسبوع القادم في بيروت؟,get_weather,country,n
+b517_0,أود التحقق من حالة الإقامة الخاصة برقم الإقامة 787654321,check_iqama_status,border_number,n
+gen_00906,ما هي جودة الهواء في القاهرة؟,get_air_quality,country,n
+gen_45042,تقدر تحول لي ١٠٠٠ دينار لحساب عبدالله بالكويت؟,transfer_money,bank_name,n
+gen_42209,وش الجمارك على جوال قيمته 2500 درهم في الإمارات؟,calculate_customs,currency,y
+gen_44647,شنو الخيارات المتاحة للفنادق في دبي من 1 يناير الى 5 يناير لأربع اشخاص؟,search_hotels,stars,n
+gen_34727,أرغب في تحويل 2000 درهم إماراتي إلى أحمد علي في حساب رقم XX12345678,transfer_money,bank_name,n
+gen_29101,ابي احول 150 يورو لحساب احمد في دبي، ايبان: AE080700000000123456789,transfer_money,bank_name,n
+gen_21087,طلبت أكل من مطعم الراحة، أبي شاورما وفتوش.,order_food,delivery_address,n
+gen_38857,برجاء إخبارنا عن حالة الجو في مدينة أبوظبي لثلاثة أيام؟,get_weather,country,n
