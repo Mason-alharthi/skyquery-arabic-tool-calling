@@ -1,9 +1,9 @@
 # --- Golden Test answers ------------------------------------------------------
-# Committed ONCE, after Rayan's blind labels and Abdulelah's adjudication, and
-# before any training run (that commit is the proof). Until then they must not
-# reach this public repo. The approved commit uses:  git add -f golden/<file>
+# Committed ONCE, after the blind check and adjudication, and before N10.
+# Until then no file with Golden answers may reach this public repo.
+# The approved commit uses:  git add -f golden/<file>
 golden/golden_test*.jsonl
-golden/labels_blind*.jsonl
+golden/labels_blind*
 golden/adjudication_log.csv
 golden/image_id_mapping.json
 *golden*draft*
