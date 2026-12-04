@@ -1,0 +1,148 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "count_detections",
+      "description": "Count detection records, optionally filtered by class, environment and minimum confidence.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "class_name": {
+            "type": "string",
+            "enum": [
+              "swimmer",
+              "boat",
+              "jetski",
+              "life_saving_appliances",
+              "buoy",
+              "car",
+              "truck",
+              "bus"
+            ],
+            "description": "Object class, as in the CV class map."
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sea",
+              "urban"
+            ],
+            "description": "Environment: sea (SeaDronesSee test set) or urban (UAVDT test set)."
+          },
+          "min_confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Minimum detector confidence as a fraction (50% = 0.5). Must be at least the stored threshold: 0.20 for sea, 0.05 for urban, 0.20 when no environment is given."
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "class_distribution",
+      "description": "Return each detected class and its count, optionally filtered by environment and minimum confidence.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sea",
+              "urban"
+            ],
+            "description": "Environment: sea (SeaDronesSee test set) or urban (UAVDT test set)."
+          },
+          "min_confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Minimum detector confidence as a fraction (50% = 0.5). Must be at least the stored threshold: 0.20 for sea, 0.05 for urban, 0.20 when no environment is given."
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "compare_environments",
+      "description": "Compare sea and urban: detections, images and mean detections per image. Takes no arguments; a class filter is not accepted because every class belongs to one environment in the CV class map.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_detections",
+      "description": "List detection records, highest confidence first.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "class_name": {
+            "type": "string",
+            "enum": [
+              "swimmer",
+              "boat",
+              "jetski",
+              "life_saving_appliances",
+              "buoy",
+              "car",
+              "truck",
+              "bus"
+            ],
+            "description": "Object class, as in the CV class map."
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sea",
+              "urban"
+            ],
+            "description": "Environment: sea (SeaDronesSee test set) or urban (UAVDT test set)."
+          },
+          "min_confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Minimum detector confidence as a fraction (50% = 0.5). Must be at least the stored threshold: 0.20 for sea, 0.05 for urban, 0.20 when no environment is given."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Number of records to return: whole number from 1 to 50; default 10. More than 50 is not allowed."
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_image_detections",
+      "description": "Return the detection records of one image; the app draws their boxes on the image.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "image_id": {
+            "type": "string",
+            "description": "Image ID as stored in images.csv."
+          }
+        },
+        "required": [
+          "image_id"
+        ]
+      }
+    }
+  }
+]

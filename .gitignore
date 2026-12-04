@@ -1,26 +1,45 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-venv/
-env/
-.ipynb_checkpoints/
+# --- Golden Test answers ------------------------------------------------------
+# Committed ONCE, after Rayan's blind labels and Abdulelah's adjudication, and
+# before any training run (that commit is the proof). Until then they must not
+# reach this public repo. The approved commit uses:  git add -f golden/<file>
+golden/golden_test*.jsonl
+golden/labels_blind*.jsonl
+golden/adjudication_log.csv
+golden/image_id_mapping.json
+*golden*draft*
+GOLDEN_REVIEW*
 
-# Environment and secrets
-.env
-*.key
-
-# Models and large artefacts (published on the Hugging Face Hub instead)
+# --- Model files (published on the Hugging Face Hub, not here) ---------------
+*.gguf
 *.safetensors
 *.bin
-*.gguf
+*.pt
+*.pth
+*.ckpt
+*.onnx
+models/
 checkpoints/
 outputs/
+adapter*/
 wandb/
 
-# OS and editor
+# --- Images stay on team machines (not redistributed) ------------------------
+images/
+*.jpg
+*.jpeg
+*.png
+!docs/*.png
+
+# --- Large archives -----------------------------------------------------------
+*.tar
+*.zip
+*.json.gz
+
+# --- Python / environment -----------------------------------------------------
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.env
 .DS_Store
-Thumbs.db
-.vscode/
-.idea/

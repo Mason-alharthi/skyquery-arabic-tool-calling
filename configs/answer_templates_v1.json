@@ -1,0 +1,111 @@
+{
+  "version": "v1 (contract v1.4, 4 Dec 2026)",
+  "use": "The app renders the final Arabic answer from the tool result with these templates; the model is never called a second time. Fill {placeholders} only from the returned rows. Numbers and percentages are written with Arabic-Indic digits (format rules below). Show the rows and the tool call beside the answer as evidence.",
+  "format_rules": {
+    "numbers": "Arabic-Indic digits (٠-٩); decimal separator ٫; the mean has 2 decimals.",
+    "percent": "round(confidence * 100) followed by ٪, for example 0.5 -> ٥٠٪",
+    "filters": "{filters} = class part + environment part + confidence part, in that order, each only if the argument is present; an empty string when there are no arguments.",
+    "grammar": "Numbers follow a colon or a dash, never a counted noun, so no Arabic number-noun agreement is needed."
+  },
+  "class_ar": {
+    "swimmer": "سبّاح",
+    "boat": "قارب",
+    "jetski": "جت سكي",
+    "life_saving_appliances": "سترة نجاة",
+    "buoy": "عوّامة",
+    "car": "سيارة",
+    "truck": "شاحنة",
+    "bus": "حافلة"
+  },
+  "environment_ar": {
+    "sea": "البحر",
+    "urban": "المدن"
+  },
+  "filter_parts": {
+    "class_name": " لفئة «{class_ar}»",
+    "environment": " في {env_ar}",
+    "min_confidence": " بثقة {conf_pct} فأكثر"
+  },
+  "row_line": "{class_ar} — الثقة {conf_pct} — الصورة {image_id}",
+  "row_line_in_image": "{class_ar} — الثقة {conf_pct} — الصندوق x={x}, y={y}, w={w}, h={h}",
+  "tools": {
+    "count_detections": {
+      "answer": "عدد الكشوفات{filters}: {count}.",
+      "zero": "لا توجد كشوفات محفوظة{filters}."
+    },
+    "class_distribution": {
+      "header": "توزيع الكشوفات حسب الفئة{filters}:",
+      "line": "• {class_ar}: {count}",
+      "total": "المجموع: {total}.",
+      "zero": "لا توجد كشوفات محفوظة{filters}."
+    },
+    "compare_environments": {
+      "header": "مقارنة البيئتين:",
+      "line": "• {env_ar} — الصور: {images} | الكشوفات: {detections} | المتوسط لكل صورة: {mean}",
+      "note": "المقارنة لأعداد الكشوفات، وليست مقياسًا لجودة الكاشف."
+    },
+    "list_detections": {
+      "header": "الكشوفات{filters} مرتبة حسب الثقة (المعروض: {shown} من {total}):",
+      "zero": "لا توجد كشوفات محفوظة{filters}."
+    },
+    "get_image_detections": {
+      "header": "الصورة {image_id} ({env_ar}) — عدد الكشوفات: {count}",
+      "zero": "الصورة {image_id} ({env_ar}) موجودة، ولا توجد فيها كشوفات محفوظة.",
+      "not_found": "الصورة {image_id} غير موجودة في النتائج المحفوظة."
+    }
+  },
+  "model_text_messages": {
+    "use": "Canonical wording of the replies the model was trained on (N09). The app shows the model's own text as is; these are the reference forms, and the fallback if the model's text is empty.",
+    "no_tool": "أنا مخصص لنتائج الكشف المحفوظة فقط. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة.",
+    "clarification": {
+      "image_id": "ما رقم الصورة التي تريدها؟ اكتب اسم ملفها كما يظهر في النتائج.",
+      "class_name_all": "أي فئة تقصد؟ الفئات المتاحة: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة.",
+      "class_name_sea": "أي فئة تقصد في البحر؟ فئات البحر: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة.",
+      "class_name_urban": "أي فئة تقصد في المدن؟ فئات المدن: سيارة، شاحنة، حافلة.",
+      "min_confidence": "ما الحد الأدنى للثقة الذي تريده؟ اذكر نسبة، مثل ٦٠٪.",
+      "environment": "هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪، وفي المدن عن ٥٪."
+    }
+  },
+  "app_messages": {
+    "use": "Written by the app itself: the validator blocked a call (contract v1.3 §1, §3), or the retry failed. No tool runs and no number from the data is shown; the numbers here are the fixed allowed values.",
+    "conf_over_100": "قيمة الثقة {conf_pct} غير مسموحة؛ الثقة بين ٠٪ و١٠٠٪.",
+    "below_threshold_sea": "الثقة {conf_pct} أقل من العتبة المحفوظة في البحر وهي ٢٠٪؛ اختر ٢٠٪ أو أكثر.",
+    "below_threshold_urban": "الثقة {conf_pct} أقل من العتبة المحفوظة في المدن وهي ٥٪؛ اختر ٥٪ أو أكثر.",
+    "unknown_class": "لا توجد فئة باسم «{value}». الفئات المتاحة: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة.",
+    "unknown_environment": "البيئة «{value}» غير متاحة. البيئات المتاحة: البحر والمدن.",
+    "limit_over_50": "الحد الأعلى للعرض ٥٠ سجلًا؛ العدد المطلوب {limit} أكثر من المسموح.",
+    "compare_with_class": "لا يمكن مقارنة فئة واحدة بين البحر والمدن، لأن كل فئة تخص بيئة واحدة. أستطيع مقارنة البيئتين في عدد الصور والكشوفات كله.",
+    "not_understood": "لم أفهم الطلب. أعد صياغته من فضلك، مثل: «كم عدد القوارب في البحر؟».",
+    "input_too_long": "الطلب أطول من المسموح، اختصره من فضلك."
+  },
+  "examples": {
+    "note": "Illustrative values only, not project results.",
+    "rendered_with": "render_answer.py",
+    "count_detections": [
+      "عدد الكشوفات لفئة «سبّاح» في البحر بثقة ٥٠٪ فأكثر: ١٢.",
+      "لا توجد كشوفات محفوظة لفئة «حافلة» بثقة ٩٠٪ فأكثر."
+    ],
+    "class_distribution": [
+      "توزيع الكشوفات حسب الفئة في المدن:\n• سيارة: ٤٠\n• شاحنة: ٧\n• حافلة: ٣\nالمجموع: ٥٠.",
+      "لا توجد كشوفات محفوظة في البحر بثقة ٩٩٪ فأكثر."
+    ],
+    "compare_environments": [
+      "مقارنة البيئتين:\n• البحر — الصور: ١٠ | الكشوفات: ٢٥ | المتوسط لكل صورة: ٢٫٥٠\n• المدن — الصور: ٨ | الكشوفات: ٦٠ | المتوسط لكل صورة: ٧٫٥٠\nالمقارنة لأعداد الكشوفات، وليست مقياسًا لجودة الكاشف."
+    ],
+    "list_detections": [
+      "الكشوفات لفئة «سبّاح» مرتبة حسب الثقة (المعروض: ٢ من ١٢):\n١. سبّاح — الثقة ٩١٪ — الصورة seadronessee_example01.jpg\n٢. سبّاح — الثقة ٧٧٪ — الصورة seadronessee_example02.jpg",
+      "لا توجد كشوفات محفوظة لفئة «جت سكي» بثقة ٩٥٪ فأكثر."
+    ],
+    "get_image_detections": [
+      "الصورة seadronessee_example01.jpg (البحر) — عدد الكشوفات: ١\n• سبّاح — الثقة ٩١٪ — الصندوق x=120, y=340, w=18, h=22",
+      "الصورة uavdt_example09.jpg (المدن) موجودة، ولا توجد فيها كشوفات محفوظة.",
+      "الصورة abc.jpg غير موجودة في النتائج المحفوظة."
+    ],
+    "app_messages": [
+      "الثقة ١٠٪ أقل من العتبة المحفوظة في البحر وهي ٢٠٪؛ اختر ٢٠٪ أو أكثر.",
+      "الحد الأعلى للعرض ٥٠ سجلًا؛ العدد المطلوب ٨٠ أكثر من المسموح.",
+      "لا توجد فئة باسم «قطار». الفئات المتاحة: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة.",
+      "الطلب أطول من المسموح، اختصره من فضلك."
+    ]
+  }
+}
