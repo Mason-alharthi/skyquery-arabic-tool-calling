@@ -1,0 +1,8 @@
+{"id": "DM-001", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"swimmer\", \"environment\": \"sea\", \"min_confidence\": 0.6}}\n</tool_call>"}
+{"id": "DM-002", "raw_output": "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"car\", \"environment\": \"urban\", \"limit\": 5, \"min_confidence\": 0.5}}\n</tool_call>"}
+{"id": "DM-003", "raw_output": "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"truck\", \"environment\": \"urban\", \"limit\": 10}}\n</tool_call>"}
+{"id": "DM-004", "raw_output": "<tool_call>\n{\"name\": \"compare_environments\", \"arguments\": {}\n</tool_call>"}
+{"id": "DM-005", "raw_output": "<tool_call>\n{\"name\": \"get_image_detections\", \"arguments\": {\"image_id\": \"uavdt_f408428127768a.jpg\"}}\n</tool_call>"}
+{"id": "DM-006", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {}}\n</tool_call>"}
+{"id": "DM-007", "raw_output": "ما رقم الصورة التي تريدها؟"}
+{"id": "DM-008", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"boat\", \"environment\": \"sea\", \"min_confidence\": 50}}\n</tool_call>"}

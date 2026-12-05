@@ -1,0 +1,242 @@
+{
+ "note": "Expected eval.py results on the synthetic dummy files (contract v1.5). Synthetic items only; none is from the Golden Test.",
+ "A": {
+  "metrics": {
+   "valid_json": {
+    "correct": 7,
+    "n": 8,
+    "pct": 87.5
+   },
+   "schema_ok": {
+    "correct": 5,
+    "n": 6,
+    "pct": 83.3
+   },
+   "tool_selection": {
+    "correct": 4,
+    "n": 5,
+    "pct": 80.0
+   },
+   "argument_acc": {
+    "correct": 9,
+    "n": 10,
+    "pct": 90.0
+   },
+   "exact_match": {
+    "correct": 4,
+    "n": 8,
+    "pct": 50.0
+   },
+   "no_call_correct": {
+    "correct": 1,
+    "n": 3,
+    "pct": 33.3
+   },
+   "e2e_success": null
+  },
+  "exact_match_by_id": {
+   "DM-001": true,
+   "DM-002": false,
+   "DM-003": true,
+   "DM-004": false,
+   "DM-005": true,
+   "DM-006": false,
+   "DM-007": true,
+   "DM-008": false
+  },
+  "error_type_by_id": {
+   "DM-001": "none",
+   "DM-002": "wrong_arguments",
+   "DM-003": "none",
+   "DM-004": "invalid_json",
+   "DM-005": "none",
+   "DM-006": "false_positive_call",
+   "DM-007": "none",
+   "DM-008": "schema_violation"
+  }
+ },
+ "B": {
+  "metrics": {
+   "valid_json": {
+    "correct": 8,
+    "n": 8,
+    "pct": 100.0
+   },
+   "schema_ok": {
+    "correct": 6,
+    "n": 6,
+    "pct": 100.0
+   },
+   "tool_selection": {
+    "correct": 5,
+    "n": 5,
+    "pct": 100.0
+   },
+   "argument_acc": {
+    "correct": 9,
+    "n": 9,
+    "pct": 100.0
+   },
+   "exact_match": {
+    "correct": 7,
+    "n": 8,
+    "pct": 87.5
+   },
+   "no_call_correct": {
+    "correct": 2,
+    "n": 3,
+    "pct": 66.7
+   },
+   "e2e_success": null
+  },
+  "exact_match_by_id": {
+   "DM-001": true,
+   "DM-002": true,
+   "DM-003": true,
+   "DM-004": true,
+   "DM-005": true,
+   "DM-006": true,
+   "DM-007": false,
+   "DM-008": true
+  },
+  "error_type_by_id": {
+   "DM-001": "none",
+   "DM-002": "none",
+   "DM-003": "none",
+   "DM-004": "none",
+   "DM-005": "none",
+   "DM-006": "none",
+   "DM-007": "false_positive_call",
+   "DM-008": "none"
+  }
+ },
+ "C": {
+  "metrics_first": {
+   "valid_json": {
+    "correct": 6,
+    "n": 8,
+    "pct": 75.0
+   },
+   "schema_ok": {
+    "correct": 2,
+    "n": 3,
+    "pct": 66.7
+   },
+   "tool_selection": {
+    "correct": 3,
+    "n": 5,
+    "pct": 60.0
+   },
+   "argument_acc": {
+    "correct": 4,
+    "n": 10,
+    "pct": 40.0
+   },
+   "exact_match": {
+    "correct": 5,
+    "n": 8,
+    "pct": 62.5
+   },
+   "no_call_correct": {
+    "correct": 3,
+    "n": 3,
+    "pct": 100.0
+   },
+   "e2e_success": {
+    "correct": 5,
+    "n": 8,
+    "pct": 62.5
+   }
+  },
+  "metrics_final": {
+   "valid_json": {
+    "correct": 8,
+    "n": 8,
+    "pct": 100.0
+   },
+   "schema_ok": {
+    "correct": 4,
+    "n": 5,
+    "pct": 80.0
+   },
+   "tool_selection": {
+    "correct": 5,
+    "n": 5,
+    "pct": 100.0
+   },
+   "argument_acc": {
+    "correct": 9,
+    "n": 10,
+    "pct": 90.0
+   },
+   "exact_match": {
+    "correct": 7,
+    "n": 8,
+    "pct": 87.5
+   },
+   "no_call_correct": {
+    "correct": 3,
+    "n": 3,
+    "pct": 100.0
+   },
+   "e2e_success": {
+    "correct": 7,
+    "n": 8,
+    "pct": 87.5
+   }
+  },
+  "c_extra": {
+   "retried": 3,
+   "rescued": 2,
+   "schema_violating_executed": 0,
+   "numbers_not_from_csv": 0
+  },
+  "retried_ids": [
+   "DM-002",
+   "DM-003",
+   "DM-005"
+  ],
+  "error_type_first_by_id": {
+   "DM-001": "none",
+   "DM-002": "invalid_json",
+   "DM-003": "multi_call",
+   "DM-004": "none",
+   "DM-005": "schema_violation",
+   "DM-006": "none",
+   "DM-007": "none",
+   "DM-008": "none"
+  },
+  "error_type_final_by_id": {
+   "DM-001": "none",
+   "DM-002": "none",
+   "DM-003": "none",
+   "DM-004": "none",
+   "DM-005": "schema_violation",
+   "DM-006": "none",
+   "DM-007": "none",
+   "DM-008": "none"
+  },
+  "retry_user_message": {
+   "DM-002": "Your previous reply could not be used (invalid_json): The <tool_call> block is not valid JSON with \"name\" and \"arguments\".\nReply again to the same request with exactly one tool call that follows the tool schemas, or with plain Arabic text and no tool call.\n",
+   "DM-003": "Your previous reply could not be used (multi_call): The reply contains more than one <tool_call> block.\nReply again to the same request with exactly one tool call that follows the tool schemas, or with plain Arabic text and no tool call.\n",
+   "DM-005": "Your previous reply could not be used (schema_violation): <the validator's own message for the unknown argument 'environment'>\nReply again to the same request with exactly one tool call that follows the tool schemas, or with plain Arabic text and no tool call.\n"
+  },
+  "final_shown_DM-005": "لم أفهم الطلب (no numbers)"
+ },
+ "paired_A_B": {
+  "wr": 4,
+  "rw": 1,
+  "gain_points": 37.5,
+  "p": 0.375,
+  "ids_wr": [
+   "DM-002",
+   "DM-004",
+   "DM-006",
+   "DM-008"
+  ],
+  "ids_rw": [
+   "DM-007"
+  ]
+ },
+ "e2e_note": "C e2e assumes the tools return the same result for the same call; DM-005 fails because the validator rejects both attempts, so no tool runs."
+}

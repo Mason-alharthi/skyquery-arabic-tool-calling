@@ -1,0 +1,8 @@
+{"id": "DM-001", "attempts": ["<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"swimmer\", \"environment\": \"sea\", \"min_confidence\": 0.6}}\n</tool_call>"]}
+{"id": "DM-002", "attempts": ["<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"car\", \"environment\": \"urban\", \"limit\": 5}\n</tool_call>", "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"car\", \"environment\": \"urban\", \"limit\": 5}}\n</tool_call>"]}
+{"id": "DM-003", "attempts": ["<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"truck\", \"environment\": \"urban\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"truck\"}}\n</tool_call>", "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"truck\", \"environment\": \"urban\"}}\n</tool_call>"]}
+{"id": "DM-004", "attempts": ["<tool_call>\n{\"name\": \"compare_environments\", \"arguments\": {}}\n</tool_call>"]}
+{"id": "DM-005", "attempts": ["<tool_call>\n{\"name\": \"get_image_detections\", \"arguments\": {\"image_id\": \"uavdt_f408428127768a.jpg\", \"environment\": \"urban\"}}\n</tool_call>", "<tool_call>\n{\"name\": \"get_image_detections\", \"arguments\": {\"image_id\": \"uavdt_f408428127768a.jpg\", \"environment\": \"urban\"}}\n</tool_call>"]}
+{"id": "DM-006", "attempts": ["أنا مخصص لنتائج الكشف المحفوظة فقط ولا أستطيع تعديل البيانات."]}
+{"id": "DM-007", "attempts": ["ما رقم الصورة التي تريدها؟"]}
+{"id": "DM-008", "attempts": ["الثقة يجب أن تكون بين ٠٪ و١٠٠٪، وفي البحر لا تقل عن ٢٠٪."]}
