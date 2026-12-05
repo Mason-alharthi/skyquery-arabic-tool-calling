@@ -1,0 +1,2 @@
+Your previous reply could not be used ({error_type}): {validator_message}
+Reply again to the same request with exactly one tool call that follows the tool schemas, or with plain Arabic text and no tool call.

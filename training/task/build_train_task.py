@@ -1,11 +1,11 @@
-"""N09: builds the 300 task-specific training examples (contract v1.4, tools_v1.1.json).
+"""N09: builds the 300 task-specific training examples (contract v1.4, tools_v1.2.json).
 AI-assisted: frames, vocabulary and replies were written with an AI assistant and reviewed by sample.
 Deterministic (seed 2026). Output: train_task.jsonl (270) + val_task.jsonl (30), stratified."""
 import json, random, re, collections as co
 R = random.Random(2026)
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).resolve().parent
-TOOLS = json.load(open(ROOT / "configs" / "tools_v1.1.json")); SYS = (ROOT / "configs" / "prompts" / "system_v1.txt").read_text().strip()
+TOOLS = json.load(open(ROOT / "configs" / "tools_v1.2.json")); SYS = (ROOT / "configs" / "prompts" / "system_v1.txt").read_text().strip()
 S, U, LSA = "sea", "urban", "life_saving_appliances"
 AI = str.maketrans("0123456789.", "٠١٢٣٤٥٦٧٨٩٫")
 
