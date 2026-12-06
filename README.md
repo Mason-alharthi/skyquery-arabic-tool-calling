@@ -15,7 +15,7 @@ One request, one model call:
 5. **Tool:** filters two frozen, read-only CSV files built from the CV project's saved test predictions: `detections.csv` and `images.csv`. An earlier plan used SQLite; we switched to CSV files.
 6. **Answer:** the app, not the model, writes the final Arabic answer from the returned rows with fixed templates (`configs/answer_templates_v1.json`). The model never writes a number.
 
-The full rules are in [`CONTRACT.md`](CONTRACT.md) (v1.4).
+The full rules are in [`CONTRACT.md`](CONTRACT.md) (v1.6).
 
 ## The five tools
 
@@ -36,10 +36,12 @@ Allowed values:
 
 | Member | Role |
 | --- | --- |
-| Abdulmohsen Alharthi (team leader) | Golden Test; task-specific training data; answer templates; dataset card and README; system design; report review and submission |
-| Ziyad Almutairi | CSV data from the CV predictions; tools and validator; local GGUF run; agent and Streamlit app; demo video |
-| Rayan Alsulami | Evaluation script; prompted baseline; fine-tuned and full-system evaluation; safety check; error analysis |
-| Abdulelah Alkhamis | CV prediction verification; AISA data subset and conversion; QLoRA training; GGUF conversion and Hugging Face release; Golden Test adjudication |
+| Abdulmohsen Alharthi (team leader) | Rules and decisions (contract, Golden Test spec, null-audit rule); owner of the Golden Test, task-specific training data, answer templates, dataset card, README and system design; approval of AI-written work; report review and submission |
+| Ziyad Almutairi | CSV data from the CV predictions; first version of the tools and validator; local GGUF run and timing; agent and Streamlit app; Golden Test adjudication; demo video |
+| Rayan Alsulami | Evaluation script (owner; runs it); prompted baseline; fine-tuned and full-system evaluation; safety check; error analysis |
+| Abdulelah Alkhamis | CV prediction verification; AISA data subset and conversion; manual blind labelling of the Golden Test subset; QLoRA training; GGUF conversion and Hugging Face release |
+
+Work done by an AI assistant is listed in the AI use section and AI_Log; team members reviewed and approved it as stated there.
 
 This table is updated at the end with what each member actually did.
 
@@ -49,6 +51,7 @@ This table is updated at the end with what each member actually did.
 configs/        tool schemas, answer templates, prompts
 src/skyquery/   shared code: render.py, tools.py, validator.py, agent.py, answer.py
 data/           CSV build script, checks, detections.csv, images.csv, checksums
+                (raw P09 predictions stay on the team's Drive, not in this repo)
 golden/         Golden Test spec and scripts (the test file itself is committed before training)
 training/task/  task-specific training examples and overlap checks
 training/aisa/  AISA-AR-FunctionCall subset IDs, revision and conversion script
@@ -62,8 +65,8 @@ docs/           diagram, error analysis, report
 
 The steps are filled in as each part is finished.
 
-1. **Environment:** `pip install -r requirements.txt` (versions pinned): _[to add]_
-2. **Data:** build and check the CSV files from the CV predictions: _[to add]_
+1. **Environment:** `pip install -r requirements.txt` (versions pinned). Tested on Python 3.9.13 (Windows 11, CPU): `python -m pytest -q` gives 85 passed. Streamlit is added with the app (N12); the Colab training run has its own `requirements-train.txt`.
+2. **Data:** the CSV files are in `data/`; check them with `python data/check_csv_vs_contract.py data/detections.csv data/images.csv` and `sha256sum -c data/SHA256SUMS` (run inside `data/`). To rebuild them from the raw P09 predictions (team Drive, folder `Joint_StrongerAug` with `sea/` and `urban/`; not in this repo): `python data/build_csv.py <predictions_dir> data/`. The output must match the checksums.
 3. **Golden Test:** validate `golden/golden_test.jsonl`: `python golden/validate_golden.py`
 4. **Training data:** rebuild and check the task examples and the AISA subset: _[to add]_
 5. **Training:** QLoRA on Colab, then merge and convert to GGUF: _[to add]_
@@ -73,19 +76,24 @@ The steps are filled in as each part is finished.
 ## Data and licences
 
 - **AISA-AR-FunctionCall**, pinned revision, Apache-2.0. We publish only the subset IDs and the conversion script.
-- **CV detections** are derived from the SeaDronesSee and UAVDT test sets: _[licences to add]_. The images are not redistributed.
-- **Task-specific training examples and the Golden Test** are written by the team. See [`DATASET_CARD.md`](DATASET_CARD.md) _[to add]_.
+- **CV detections** are derived from the SeaDronesSee and UAVDT test sets. data/ contains only our detector's predictions (class, confidence, box) and image identifiers; no images or original annotations are redistributed. UAVDT is for research use only; the SeaDronesSee official site states no licence.
+  - SeaDronesSee: Varga, L. A., Kiefer, B., Messmer, M. and Zell, A. SeaDronesSee: A Maritime Benchmark for Detecting Humans in Open Water. WACV 2022.
+  - UAVDT: Du, D., Qi, Y., Yu, H., Yang, Y., Duan, K., Li, G., Zhang, W., Huang, Q. and Tian, Q. The Unmanned Aerial Vehicle Benchmark: Object Detection and Tracking. ECCV 2018.
+- **Task-specific training examples and the Golden Test** are written by an AI assistant: the Golden Test to the team's rules, every item hand-checked and approved by Abdulmohsen; the training examples generated from templates and re-checked by scripts, not yet verified by Abdulmohsen. Details in "Use of AI tools" below and in [`DATASET_CARD.md`](DATASET_CARD.md).
 
 ## Use of AI tools
 
-An AI assistant was used for three things:
+An AI assistant did a large part of the writing and coding. "Work chat" and "review chat" are the two AI assistant conversations the team leader used. Each line says who wrote the item and what a team member checked; the full list is the AI_Log of the team tracker (report Section 10).
 
-1. **Golden Test wording.** It drafted the item wordings to the team's rules. The team defined the categories, distribution, labelling rules and edge cases, such as dialect synonyms, collective terms and thresholds.
-2. **Training examples.** It generated the task-specific training examples from the team's templates.
-3. **Scripts and documents.** It helped write scripts and documents: checks, templates, this README and the report text.
-
-The team reviewed and approved all of it:
-
-- The team leader reviewed and edited every Golden item. A second member (Rayan) labelled all 100 blind, and Abdulelah adjudicated the disagreements.
-- The team reviewed the training examples by sample and checked them automatically against the Golden Test.
-- The team reviewed and tested every script and text before use.
+- **Golden Test (100 items):** written by an AI assistant (work and review chats) to the team's rules; every item hand-checked and approved by Abdulmohsen; independent check: Abdulelah's manual blind labels on a stratified 50-item subset + Ziyad's adjudication. A first blind labelling of all 100 items made with AI was rejected and not used.
+- **Task-specific training examples (300):** generated from templates and re-checked by scripts by an AI assistant (work chat); not yet verified by Abdulmohsen. A 25-row read-through and a full grammar pass were done by an AI assistant; not verified by Abdulmohsen.
+- **Null audit (30 AISA rows):** labelled by an AI assistant (review chat); the 6 y rows verified by Abdulmohsen (5 Dec); the 24 n rows not re-checked (they cannot change the decision).
+- **Contract and Golden Test spec:** rules and decisions by Abdulmohsen; text drafted by an AI assistant (work or review chat), approved by Abdulmohsen.
+- **Prompts and safety inputs** (`system_v1.txt`, `system_aisa_v1.txt`, `baseline_prompt_v1.txt`, `adversarial_inputs.jsonl`): drafted by an AI assistant (work or review chat), approved by Abdulmohsen.
+- **Answer templates** (`answer_templates_v1.json`, `src/skyquery/answer.py`): by an AI assistant (work chat), approved by Abdulmohsen.
+- **Scripts** (`N10_template_check.ipynb`, eval dummy files, `build_csv.py` converted from Ziyad's notebook, `tools_v1.2.json`, Golden scripts): written by an AI assistant (work or review chat), approved by Abdulmohsen.
+- **Tools and validator** (`src/skyquery/tools.py`, `validator.py`, `tests/`): first version by Ziyad; review, fixes and pytest tests by an AI assistant (work chat), approved by Abdulmohsen (pushed in eabf1c7); diff reviewed and accepted by Ziyad (5 Dec).
+- **`eval/eval.py`:** written by an AI assistant (Rayan's); run by Rayan on the dummy files; re-run on the repo modules by an AI assistant (review chat): 46/46.
+- **`app/bench_local.py`:** Ziyad's script, modified by an AI assistant (work chat) (repo paths, --model/--out, file hashes, transformers version, perf_counter, p95 label + linear); measurement logic unchanged; approved by Abdulmohsen; Ziyad runs it.
+- **Check scripts added 5 Dec** (`data/cross_env_counts.py`, `training/task/jaccard_stats.py`, `training/task/sample_for_review.py`): written by an AI assistant (work chat), approved by Abdulmohsen.
+- **This README, the dataset card and the report drafts:** drafted by an AI assistant (work chat); approved by Abdulmohsen; each report section is also reviewed by its owner.

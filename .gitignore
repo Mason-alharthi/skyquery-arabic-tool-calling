@@ -1,11 +1,4 @@
-# --- Golden Test answers ------------------------------------------------------
-# Committed ONCE, after the blind check and adjudication, and before N10.
-# Until then no file with Golden answers may reach this public repo.
-# The approved commit uses:  git add -f golden/<file>
-golden/golden_test*.jsonl
-golden/labels_blind*
-golden/adjudication_log.csv
-golden/image_id_mapping.json
+# --- Golden Test drafts and review files (the final Golden Test files are committed) ---
 *golden*draft*
 GOLDEN_REVIEW*
 

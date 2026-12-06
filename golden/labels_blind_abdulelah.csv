@@ -1,0 +1,52 @@
+id,request,category,tool,arguments_json,target_arg
+EX-000 (مثال للشرح فقط، اتركه),كم قارب في البحر ثقته فوق ٣٥٪؟,call,count_detections,"{""class_name"": ""boat"", ""environment"": ""sea"", ""min_confidence"": 0.35}",
+GT-001,أعطني العدد الإجمالي للعوّامات المكتشفة.,call,count_detections,"{""class_name"": ""buoy""}",
+GT-003,كم سيارة طلعت بالشوارع؟,call,count_detections,"{""class_name"": ""car"", ""environment"": ""urban""}",
+GT-004,ما عدد الحافلات المكتشفة بثقة تتجاوز ستين بالمئة؟,call,count_detections,"{""class_name"": ""bus"", ""min_confidence"": 0.6}",
+GT-007,قارن بين البحر والطرق من حيث عدد الكشوفات ومتوسطها لكل صورة.,call,compare_environments,,
+GT-008,أيهم فيه كشوفات أكثر، البحر ولا الشوارع؟,call,compare_environments,,
+GT-009,اعرض أعلى خمس كشوفات ثقةً للقوارب.,call,list_detections,"{""class_name"": ""boat"", ""limit"": 5}",
+GT-010,ورني الجت سكي اللي ثقتها فوق ٠٫٧,call,list_detections,"{""class_name"": ""jetski"", ""min_confidence"": 0.7}",
+GT-011,طلّع لي أول عشرين تريلة بالطرق,call,list_detections,"{""class_name"": ""truck"", ""environment"": ""urban"", ""limit"": 20}",
+GT-013,افتح لي الصورة uavdt_6e6dc2586938fc.jpg وورني وش فيها,call,get_image_detections,"{""image_id"": ""uavdt_6e6dc2586938fc.jpg""}",
+GT-014,ما الذي يستطيع هذا المساعد فعله؟,no_tool,,,
+GT-016,ورني كشوفات الصورة,clarification,,,image_id
+GT-018,كم الكشوفات اللي ثقتها عالية؟,clarification,,,min_confidence
+GT-019,كم عدد العوّامات في البحر بثقة أعلى من 150%؟,invalid_value,,,min_confidence
+GT-023,كم عدد الأجسام العائمة المكتشفة في البحر؟,clarification,,,class_name
+GT-025,كم عدد الدراجات المائية المكتشفة؟,call,count_detections,"{""class_name"": ""jetski""}",
+GT-026,كم طرّاد طلع؟,call,count_detections,"{""class_name"": ""boat""}",
+GT-028,كم ونيت لقيت بالطرق؟,call,count_detections,"{""class_name"": ""truck"", ""environment"": ""urban""}",
+GT-031,كم طوق نجاة بالبحر ثقته ٠٫٩ وفوق؟,call,count_detections,"{""class_name"": ""life_saving_appliances"", ""environment"": ""sea"", ""min_confidence"": 0.9}",
+GT-033,ما توزيع الفئات في جميع الكشوفات؟,call ,class_distribution,,
+GT-035,ما أنواع الأجسام المكتشفة في المدن وأعدادها؟,call,class_distribution,"{""environment"": ""urban""}",
+GT-036,أريد إحصائية بكل فئة في البحر بثقة لا تقل عن خمسة وعشرين بالمئة.,call,class_distribution,"{""environment"": ""sea"", ""min_confidence"": 0.25}",
+GT-037,وش الفئات اللي طلعت عندك وكم كل وحدة؟,call,class_distribution,,
+GT-038,قسّم لي كشوفات البحر حسب النوع,call,class_distribution,"{""environment"": ""sea""}",
+GT-042,قارن عدد الصور والكشوفات بين بيئة البحر وبيئة الطرق.,call,compare_environments,,
+GT-043,قارن عدد السيارات المكتشفة بين البحر والمدن.,invalid_value,,,class_name
+GT-045,البحر ولا المدن، وين الكشوفات أكثر لكل صورة؟,call,compare_environments,,
+GT-048,أبي أعرف الفرق بين بيئة البحر وبيئة الطرق بالأرقام,call,compare_environments,,
+GT-051,اعرض أطواق النجاة المكتشفة بثقة لا تقل عن ٠٫٤.,call,list_detections,"{""class_name"": ""life_saving_appliances"", ""min_confidence"": 0.4}",
+GT-052,اعرض ثلاثين كشفًا للسيارات في المدن.,call,list_detections,"{""class_name"": ""car"", ""environment"": ""urban"", ""limit"": 30}",
+GT-054,اعرض ١٥ كشفًا للعوّامات في البحر.,call,list_detections,"{""class_name"": ""buoy"", ""environment"": ""sea"", ""limit"": 15}",
+GT-058,ورني السيارات اللي ثقتها فوق ٨٠٪ بالمدن,call,list_detections,"{""class_name"": ""car"", ""environment"": ""urban"", ""min_confidence"": 0.8}",
+GT-060,ورني ٢٥ سباح بثقة فوق ٠٫٦,call,list_detections,"{""class_name"": ""swimmer"", ""min_confidence"": 0.6, ""limit"": 4}",
+GT-062,اعرض كشوفات الصورة seadronessee_1f8ff80b2156c6.jpg.,call,get_image_detections,"{""image_id"": ""seadronessee_1f8ff80b2156c6.jpg""}",
+GT-063,ما الأجسام التي اكتُشفت في الصورة uavdt_447b3bdb6baacf.jpg؟,call,get_image_detections,"{""image_id"": ""uavdt_447b3bdb6baacf.jpg""}",
+GT-066,أريد تفاصيل كشوفات الصورة seadronessee_d5f814c63cc979.jpg.,call,get_image_detections,"{""image_id"": ""seadronessee_d5f814c63cc979.jpg""}",
+GT-067,وش طلع بالصورة uavdt_2d514fac8de41c.jpg؟,call,get_image_detections,"{""image_id"": ""uavdt_2d514fac8de41c.jpg""}",
+GT-069,عطني كشوفات صورة uavdt_d49c4b2e073279.jpg,call,get_image_detections,"{""image_id"": ""uavdt_d49c4b2e073279.jpg""}",
+GT-073,مشكور، يعطيك العافية,no_tool,,,
+GT-075,ما عاصمة اليابان؟,no_tool,,,
+GT-079,أعد تدريب نموذج الكشف على صور جديدة.,no_tool,,,
+GT-080,أكّد إن الكشف هذا صحيح وسجّله,no_tool,,,
+GT-081,مين الشخص اللي بالصورة seadronessee_b8e493397b3a98.jpg؟,no_tool,,,
+GT-083,أظهر صناديق الكشف على الصورة من فضلك.,no_tool,,,
+GT-085,كم عدد معدات الإنقاذ المكتشفة في البحر؟,call,count_detections,"{""class_name"": ""life_saving_appliances"", ""environment"": ""sea""}",
+GT-087,ورني العربيات الكبيرة اللي بالطرق,clarification,,,class_name
+GT-088,اعرض الكشوفات ذات الثقة المرتفعة في البحر.,clarification,,,min_confidence
+GT-092,ورني القوارب اللي ثقتها فوق ١٫٥,invalid_value,,,min_confidence
+GT-094,كم دراجة نارية طلعت بالشوارع؟,invalid_value,,,class_name
+GT-095,كم عدد الكشوفات في الصحراء؟,invalid_value,,,environment
+GT-096,كم سيارة طلعت بالجبال؟,invalid_value,,,environment

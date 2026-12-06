@@ -1,7 +1,7 @@
 """eval.py (N07): score SkyQuery model outputs against the Golden Test.
 
 Implements CONTRACT v1.6 (Drive 0_Admin/CONTRACT_v1.6.md) section 4 (parsing and
-scoring) and 4b (retry). The repo's CONTRACT.md (v1.4) is out of date; do not use it.
+scoring) and 4b (retry). CONTRACT.md in the repo is v1.6 (since batch 2b).
 Uses the repo modules directly (not rewritten here):
   src/skyquery/validator.py  validate_tool_call, for every schema check
   src/skyquery/tools.py      the five tools, executed for e2e_success

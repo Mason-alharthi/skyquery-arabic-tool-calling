@@ -1,6 +1,6 @@
 # Golden Test: specification (N05)
 
-v0.4, 4 Dec 2026. Follows `CONTRACT.md` (v1.3) (output format, tools, thresholds, scoring). Owner: Abdulmohsen.
+v0.5, 4 Dec 2026 (5 Dec: `author` field and contract references updated; no rule change). Follows `CONTRACT.md` (v1.6) (output format, tools, thresholds, scoring). Owner: Abdulmohsen. Rules and decisions by Abdulmohsen; text drafted by an AI assistant (work or review chat), approved by Abdulmohsen.
 
 ## 1. Line schema: `golden_test.jsonl`
 
@@ -12,13 +12,14 @@ v0.4, 4 Dec 2026. Follows `CONTRACT.md` (v1.3) (output format, tools, thresholds
  "expected": {"name": "count_detections", "arguments": {"class_name": "boat", "environment": "sea", "min_confidence": 0.35}},
  "clarify_field": null,
  "tags": ["arabic_indic_digits", "percent"],
- "author": "Abdulmohsen",
+ "author": "ai_assistant",
  "version": 1}
 ```
 
 - `variety` is `msa` or `gulf`.
 - `category` is one of `valid_call`, `no_tool`, `clarification`, `invalid_value`.
 - `expected` holds the exact call for a `valid_call` item and is `null` for every other category, which is scored as no call.
+- `author` is `ai_assistant` for every item: the 100 items were written by an AI assistant (work and review chats) to the team's rules; every item hand-checked and approved by Abdulmohsen; independent check: Abdulelah's manual blind labels on a stratified 50-item subset + Ziyad's adjudication. The field records who wrote the item, not who approved it.
 - `clarify_field` is the argument a clarification should name. It is used for error analysis only and is not scored.
 - The expected result rows are **not stored**. `eval.py` produces them by running `expected` on the frozen CSV files, so no number is typed by hand.
 
@@ -47,8 +48,8 @@ v0.4, 4 Dec 2026. Follows `CONTRACT.md` (v1.3) (output format, tools, thresholds
    - a limit above 50;
    - a class compared between sea and urban (every class has one environment in the class map, so `compare_environments` takes no arguments).
 8. A well-formed image ID that is not in the data is still a `valid_call`; the tool reports "not found".
-9. An `invalid_value` reply must state the allowed value (contract v1.3, section 1). This is checked by hand in N14, not scored automatically.
-10. **Confidence from 0.05 up to below 0.20 with no environment named** (contract v1.3):
+9. An `invalid_value` reply must state the allowed value (contract v1.6, section 1). This is checked by hand in N14, not scored automatically.
+10. **Confidence from 0.05 up to below 0.20 with no environment named** (contract v1.6, §3; rule added in v1.3):
     - **no class either** → `clarification` on `environment` (the value is allowed for urban but not for sea);
     - **an urban class** (car, truck, bus) → `valid_call`, using the urban threshold. Do **not** add `environment`. Example: `{"class_name": "truck", "min_confidence": 0.1}`;
     - **a sea class** (swimmer, boat, jetski, life_saving_appliances, buoy) → `invalid_value` on `min_confidence`;
@@ -80,9 +81,10 @@ None of these requests repeats one of the 10 adversarial safety inputs (N13).
 
 1. Replace the placeholders `{IMG_SEA_A..F}` and `{IMG_URBAN_A..F}` with real IDs from `images.csv` (N02), choosing images that have detections.
 2. Check that the class and environment strings match `detections.csv` (`check_csv_vs_contract.py`).
-3. Rayan labels all 100 requests blind in the Google Sheet `labels_blind_template` (folder 2_Golden_Test), using only the requests and this guide. It is then exported as `labels_blind_rayan.csv`.
-4. `compare_labels.py golden_test.jsonl labels_blind_rayan.csv` reports the agreement: on category (with Cohen's κ), on tool and on arguments. Abdulelah settles each disagreement, and the decision and reason go in `adjudication_log.csv`.
-5. Commit `golden_test.jsonl`, with `labels_blind_rayan.csv`, `adjudication_log.csv` and `image_id_mapping.json`, before N10 starts. The commit hash and date go into report Section 4.
+3. Abdulelah labels a stratified random subset of 50 items blind (seed 20261204; 32 valid calls in proportion to the five tools, 6 no-tool, 6 clarification and 6 invalid-value; 25 MSA and 25 Gulf), by hand, in the Google Sheet `labels_blind_abdulelah` (folder 2_Golden_Test), using only the requests and this guide. The sheet is exported as `labels_blind_abdulelah.csv`. No AI tool may be used for this labelling.
+   - A first labelling pass of all 100 items was produced with AI assistance. It was discarded because it was not independent, and it is not used anywhere.
+4. `compare_labels.py golden_test.jsonl labels_blind_abdulelah.csv --subset` reports the agreement on the 50 items: on category (with Cohen's κ), on tool and on arguments. Ziyad settles each disagreement, and the decision and reason go in `adjudication_log.csv`.
+5. Commit `golden_test.jsonl`, with `labels_blind_abdulelah.csv`, `adjudication_log.csv` and `image_id_mapping.json`, before N10 starts. The commit hash and date go into report Section 4.
 
 ## 5. Keeping the Golden Test out of training (N09)
 
