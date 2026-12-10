@@ -36,6 +36,9 @@ def main():
         sys.exit("config B needs --adapter")
 
     system = Path(SYSTEM[a.config]).read_text(encoding="utf-8")
+    if a.config == "B":
+        # the training rows carry system_v1 without its final newline (fixed 10 Dec, before the main B and C runs)
+        system = system.rstrip("\n")
     tools = json.loads(Path(TOOLS).read_text(encoding="utf-8"))
     items = [json.loads(l) for l in open(a.golden, encoding="utf-8") if l.strip()]
 
@@ -67,9 +70,12 @@ def main():
             "model_revision": getattr(model.config, "_commit_hash", None) if not a.adapter else getattr(model.base_model.model.config, "_commit_hash", None),
             "adapter": a.adapter, "golden": a.golden, "golden_sha256": sha256_of(a.golden),
             "system_prompt": SYSTEM[a.config], "system_prompt_sha256": sha256_of(SYSTEM[a.config]),
+            "system_prompt_sent_chars": len(system),
+            "system_prompt_sent_sha256": hashlib.sha256(system.encode("utf-8")).hexdigest(),
             "tools": TOOLS, "tools_sha256": sha256_of(TOOLS), "n_items": len(items),
             "decoding": {"do_sample": False, "max_new_tokens": a.max_new_tokens, "enable_thinking": False},
             "python": platform.python_version(), "torch": torch.__version__, "transformers": transformers.__version__,
+            "peft": (__import__("peft").__version__ if a.adapter else None),
             "device": str(model.device), "seconds": round(time.perf_counter() - t0, 1)}
     Path(a.out).with_suffix(".run_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"wrote {a.out} ({len(items)} lines) and its run_info.json")

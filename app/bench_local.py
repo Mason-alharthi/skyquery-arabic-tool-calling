@@ -88,7 +88,7 @@ def percentile_linear(values, q):
 # --------------------------------------------------
 
 with open(SYSTEM_PATH, "r", encoding="utf-8") as f:
-    system_prompt = f.read()
+    system_prompt = f.read().rstrip("\n")  # as in the training rows (fixed 10 Dec)
 
 with open(TOOLS_PATH, "r", encoding="utf-8") as f:
     tools = json.load(f)
