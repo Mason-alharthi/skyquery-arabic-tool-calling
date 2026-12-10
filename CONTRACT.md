@@ -27,6 +27,7 @@ The model output does not separate these three cases. The Golden Test label (`ca
 ## 1b. One model output per request; the app writes the final answer
 
 - **Input length (v1.4):** the app rejects any request longer than **500 characters** before it reaches the model. It shows the fixed message «الطلب أطول من المسموح، اختصره من فضلك» (`app_messages.input_too_long` in `answer_templates_v1.json`). The app never truncates a request, because truncation silently changes its meaning.
+  Errata (10 Dec 2026, no rule change): the app text is `configs/answer_templates_v1.json` (with final period).
 - **Image IDs (v1.4):** `get_image_detections` looks the `image_id` up in `images.csv` only, and never builds a file path from it. To show an image, the app builds the path from a fixed image folder plus a name that exists in `images.csv`. Anything else (for example `../../etc/passwd`) is reported as not found.
 
 - The model generates **once** per request: either one tool call, or plain text (`no_tool`, `clarify`, `invalid_value`). The only exception is **one retry** after a parse or schema error (section 4b, v1.5).

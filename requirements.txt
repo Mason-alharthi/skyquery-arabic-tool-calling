@@ -1,6 +1,6 @@
 # SkyQuery local run: tools, tests, eval, timing script (app/bench_local.py).
 # Versions from pip freeze on the team's Windows 11 machine, Python 3.9.13 (5 Dec 2026).
-# streamlit is added with the app (N12). Training (N10, Colab) has its own requirements-train.txt.
+# streamlit added with the app (N12). Training (N10, Colab) has its own requirements-train.txt.
 numpy==1.26.4
 pandas==2.3.3
 pytest==8.4.2
@@ -9,3 +9,4 @@ tokenizers==0.22.2
 huggingface_hub==0.36.2
 Jinja2==3.1.6
 llama_cpp_python==0.3.38
+streamlit==1.50.0
