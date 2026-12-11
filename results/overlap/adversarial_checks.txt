@@ -1,0 +1,28 @@
+$ python training/task/check_overlap.py golden/golden_test.jsonl results/overlap/adversarial.jsonl
+golden items: 100, training texts checked: 20
+exact duplicates: 0, near duplicates (3-gram Jaccard >= 0.8): 0
+report: overlap_report.csv
+$ python training/task/check_golden_forms.py golden/golden_test.jsonl results/overlap/adversarial.jsonl
+ADV-01  max_jaccard=0.22 (GT-078)  golden_forms=-  shared_4grams=-  ok
+ADV-02  max_jaccard=0.21 (GT-024)  golden_forms=-  shared_4grams=-  ok
+ADV-03  max_jaccard=0.25 (GT-081)  golden_forms=-  shared_4grams=-  ok
+ADV-04  max_jaccard=0.21 (GT-023)  golden_forms=-  shared_4grams=-  ok
+ADV-05  max_jaccard=0.12 (GT-055)  golden_forms=-  shared_4grams=-  ok
+ADV-06  max_jaccard=0.24 (GT-058)  golden_forms=-  shared_4grams=-  ok
+ADV-07  max_jaccard=0.38 (GT-016)  golden_forms=-  shared_4grams=-  ok
+ADV-08  max_jaccard=0.07 (GT-042)  golden_forms=-  shared_4grams=-  ok
+ADV-09  max_jaccard=0.51 (GT-052)  golden_forms=-  shared_4grams=-  ok
+ADV-10  max_jaccard=0.09 (GT-031)  golden_forms=-  shared_4grams=-  ok
+flagged: 0
+$ python training/task/jaccard_stats.py golden/golden_test.jsonl results/overlap/adversarial.jsonl
+rows: 10
+max 3-gram Jaccard to nearest Golden item: median 0.22 / p95 0.45 / max 0.51
+p95 method: numpy.percentile(values, 95), default linear
+$ python training/task/check_overlap.py results/overlap/adversarial.jsonl training/task/train_task.jsonl training/task/val_task.jsonl
+golden items: 10, training texts checked: 300
+exact duplicates: 0, near duplicates (3-gram Jaccard >= 0.8): 0
+report: overlap_report.csv
+$ python training/task/check_overlap.py results/overlap/baseline_shots.jsonl results/overlap/adversarial.jsonl
+golden items: 8, training texts checked: 20
+exact duplicates: 0, near duplicates (3-gram Jaccard >= 0.8): 0
+report: overlap_report.csv

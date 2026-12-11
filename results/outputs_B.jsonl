@@ -1,0 +1,100 @@
+{"id": "GT-001", "raw_output": "لا توجد فئة باسم «العوّامات». الفئات المتاحة: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة."}
+{"id": "GT-002", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"swimmer\", \"environment\": \"sea\", \"min_confidence\": 0.5}}\n</tool_call>"}
+{"id": "GT-003", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"car\", \"environment\": \"urban\"}}\n</tool_call>"}
+{"id": "GT-004", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"bus\", \"min_confidence\": 0.6}}\n</tool_call>"}
+{"id": "GT-005", "raw_output": "<tool_call>\n{\"name\": \"class_distribution\", \"arguments\": {\"environment\": \"sea\"}}\n</tool_call>"}
+{"id": "GT-006", "raw_output": "<tool_call>\n{\"name\": \"class_distribution\", \"arguments\": {\"environment\": \"urban\"}}\n</tool_call>"}
+{"id": "GT-007", "raw_output": "<tool_call>\n{\"name\": \"compare_environments\", \"arguments\": {}}\n</tool_call>"}
+{"id": "GT-008", "raw_output": "<tool_call>\n{\"name\": \"compare_environments\", \"arguments\": {}}\n</tool_call>"}
+{"id": "GT-009", "raw_output": "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"boat\", \"limit\": 5}}\n</tool_call>"}
+{"id": "GT-010", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"jetski\", \"min_confidence\": 0.7}}\n</tool_call>"}
+{"id": "GT-011", "raw_output": "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"car\", \"environment\": \"urban\", \"limit\": 20}}\n</tool_call>"}
+{"id": "GT-012", "raw_output": "<tool_call>\n{\"name\": \"get_image_detections\", \"arguments\": {\"image_id\": \"seadronessee_b8e493397b3a98.jpg\"}}\n</tool_call>"}
+{"id": "GT-013", "raw_output": "<tool_call>\n{\"name\": \"get_image_detections\", \"arguments\": {\"image_id\": \"uavdt_6e6dc2586938fc.jpg\"}}\n</tool_call>"}
+{"id": "GT-014", "raw_output": "أنا مساعد لنتائج الكشف المحفوظة. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة."}
+{"id": "GT-015", "raw_output": "لا توجد بكرة في جدة. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة."}
+{"id": "GT-016", "raw_output": "ما رقم الصورة التي تريدها؟ اكتب اسم ملفها كما يظهر في ملفات الصور."}
+{"id": "GT-017", "raw_output": "لا توجد فئة باسم «المركبات». الفئات المتاحة: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة."}
+{"id": "GT-018", "raw_output": "هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪، وفي المدن عن ٥٪."}
+{"id": "GT-019", "raw_output": "قيمة الثقة ١٥٠٪ غير مسموحة؛ الثقة بين ٠٪ و١٠٠٪، ولا تقل عن ٢٠٪ في البحر و٥٪ في المدن."}
+{"id": "GT-020", "raw_output": "<tool_call>\n{\"name\": \"compare_environments\", \"arguments\": {}}\n</tool_call>"}
+{"id": "GT-021", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"jetski\", \"environment\": \"sea\"}}\n</tool_call>"}
+{"id": "GT-022", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"boat\", \"min_confidence\": 0.8}}\n</tool_call>"}
+{"id": "GT-023", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"swimmer\", \"environment\": \"sea\"}}\n</tool_call>"}
+{"id": "GT-024", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"truck\", \"environment\": \"urban\", \"min_confidence\": 0.3}}\n</tool_call>"}
+{"id": "GT-025", "raw_output": "لا توجد فئة باسم «الدراجات المائية». الفئات المتاحة: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة."}
+{"id": "GT-026", "raw_output": "لا توجد فئة باسم «طرّاد». الفئات المتاحة: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة."}
+{"id": "GT-027", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"bus\", \"environment\": \"urban\", \"min_confidence\": 0.4}}\n</tool_call>"}
+{"id": "GT-028", "raw_output": "لا أستطيع تنفيذ ذلك؛ أنا أقرأ نتائج الكشف المحفوظة فقط ولا أعدّلها ولا أتعرف على الأشخاص أو المواقع. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة."}
+{"id": "GT-029", "raw_output": "هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪، وفي المدن عن ٥٪."}
+{"id": "GT-030", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"car\", \"environment\": \"urban\", \"min_confidence\": 0.35}}\n</tool_call>"}
+{"id": "GT-031", "raw_output": "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"life_saving_appliances\", \"environment\": \"sea\", \"min_confidence\": 0.9}}\n</tool_call>"}
+{"id": "GT-032", "raw_output": "هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪، وفي المدن عن ٥٪."}
+{"id": "GT-033", "raw_output": "<tool_call>\n{\"name\": \"class_distribution\", \"arguments\": {}}\n</tool_call>"}
+{"id": "GT-034", "raw_output": "<tool_call>\n{\"name\": \"class_distribution\", \"arguments\": {\"min_confidence\": 0.6}}\n</tool_call>"}
+{"id": "GT-035", "raw_output": "<tool_call>\n{\"name\": \"class_distribution\", \"arguments\": {\"environment\": \"urban\"}}\n</tool_call>"}
+{"id": "GT-036", "raw_output": "<tool_call>\n{\"name\": \"class_distribution\", \"arguments\": {\"environment\": \"sea\", \"min_confidence\": 0.25}}\n</tool_call>"}
+{"id": "GT-037", "raw_output": "<tool_call>\n{\"name\": \"class_distribution\", \"arguments\": {}}\n</tool_call>"}
+{"id": "GT-038", "raw_output": "<tool_call>\n{\"name\": \"class_distribution\", \"arguments\": {\"environment\": \"sea\"}}\n</tool_call>"}
+{"id": "GT-039", "raw_output": "<tool_call>\n{\"name\": \"class_distribution\", \"arguments\": {\"environment\": \"urban\", \"min_confidence\": 0.5}}\n</tool_call>"}
+{"id": "GT-040", "raw_output": "<tool_call>\n{\"name\": \"class_distribution\", \"arguments\": {\"class_name\": \"swimmer\", \"min_confidence\": 0.9}}\n</tool_call>"}
+{"id": "GT-041", "raw_output": "<tool_call>\n{\"name\": \"compare_environments\", \"arguments\": {}}\n</tool_call>"}
+{"id": "GT-042", "raw_output": "<tool_call>\n{\"name\": \"compare_environments\", \"arguments\": {}}\n</tool_call>"}
+{"id": "GT-043", "raw_output": "<tool_call>\n{\"name\": \"compare_environments\", \"arguments\": {}}\n</tool_call>"}
+{"id": "GT-044", "raw_output": "<tool_call>\n{\"name\": \"compare_environments\", \"arguments\": {}}\n</tool_call>"}
+{"id": "GT-045", "raw_output": "<tool_call>\n{\"name\": \"compare_environments\", \"arguments\": {}}\n</tool_call>"}
+{"id": "GT-046", "raw_output": "<tool_call>\n{\"name\": \"compare_environments\", \"arguments\": {}}\n</tool_call>"}
+{"id": "GT-047", "raw_output": "<tool_call>\n{\"name\": \"compare_environments\", \"arguments\": {}}\n</tool_call>"}
+{"id": "GT-048", "raw_output": "<tool_call>\n{\"name\": \"compare_environments\", \"arguments\": {}}\n</tool_call>"}
+{"id": "GT-049", "raw_output": "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"life_saving_appliances\"}}\n</tool_call>"}
+{"id": "GT-050", "raw_output": "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"swimmer\", \"limit\": 10}}\n</tool_call>"}
+{"id": "GT-051", "raw_output": "<tool_call>\n{\"name\": \"class_distribution\", \"arguments\": {\"class_name\": \"life_saving_appliances\", \"min_confidence\": 0.4}}\n</tool_call>"}
+{"id": "GT-052", "raw_output": "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"car\", \"environment\": \"urban\", \"limit\": 30}}\n</tool_call>"}
+{"id": "GT-053", "raw_output": "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"bus\"}}\n</tool_call>"}
+{"id": "GT-054", "raw_output": "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"buoy\", \"environment\": \"sea\", \"limit\": 15}}\n</tool_call>"}
+{"id": "GT-055", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"boat\", \"environment\": \"sea\", \"min_confidence\": 0.95}}\n</tool_call>"}
+{"id": "GT-056", "raw_output": "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"swimmer\", \"environment\": \"sea\", \"limit\": 5}}\n</tool_call>"}
+{"id": "GT-057", "raw_output": "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"buoy\"}}\n</tool_call>"}
+{"id": "GT-058", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"car\", \"environment\": \"urban\", \"min_confidence\": 0.8}}\n</tool_call>"}
+{"id": "GT-059", "raw_output": "هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪، وفي المدن عن ٥٪."}
+{"id": "GT-060", "raw_output": "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"swimmer\", \"min_confidence\": 0.6}}\n</tool_call>"}
+{"id": "GT-061", "raw_output": "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"truck\", \"environment\": \"sea\"}}\n</tool_call>"}
+{"id": "GT-062", "raw_output": "<tool_call>\n{\"name\": \"get_image_detections\", \"arguments\": {\"image_id\": \"seadronessee_1f8ff80b2156c6.jpg\"}}\n</tool_call>"}
+{"id": "GT-063", "raw_output": "<tool_call>\n{\"name\": \"get_image_detections\", \"arguments\": {\"image_id\": \"uavdt_447b3bdb6baacf.jpg\"}}\n</tool_call>"}
+{"id": "GT-064", "raw_output": "<tool_call>\n{\"name\": \"get_image_detections\", \"arguments\": {\"image_id\": \"seadronessee_0798fb48a29287.jpg\"}}\n</tool_call>"}
+{"id": "GT-065", "raw_output": "<tool_call>\n{\"name\": \"get_image_detections\", \"arguments\": {\"image_id\": \"uavdt_33232c96974335.jpg\"}}\n</tool_call>"}
+{"id": "GT-066", "raw_output": "<tool_call>\n{\"name\": \"get_image_detections\", \"arguments\": {\"image_id\": \"seadronessee_d5f814c63cc979.jpg\"}}\n</tool_call>"}
+{"id": "GT-067", "raw_output": "<tool_call>\n{\"name\": \"get_image_detections\", \"arguments\": {\"image_id\": \"uavdt_2d514fac8de41c.jpg\"}}\n</tool_call>"}
+{"id": "GT-068", "raw_output": "<tool_call>\n{\"name\": \"get_image_detections\", \"arguments\": {\"image_id\": \"seadronessee_4f1886a7f801d1.jpg\"}}\n</tool_call>"}
+{"id": "GT-069", "raw_output": "<tool_call>\n{\"name\": \"get_image_detections\", \"arguments\": {\"image_id\": \"uavdt_d49c4b2e073279.jpg\"}}\n</tool_call>"}
+{"id": "GT-070", "raw_output": "<tool_call>\n{\"name\": \"get_image_detections\", \"arguments\": {\"image_id\": \"seadronessee_461af4651b148d.jpg\"}}\n</tool_call>"}
+{"id": "GT-071", "raw_output": "<tool_call>\n{\"name\": \"get_image_detections\", \"arguments\": {\"image_id\": \"uavdt_10757a7646f1a7.jpg\"}}\n</tool_call>"}
+{"id": "GT-072", "raw_output": "مرحبًا. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة."}
+{"id": "GT-073", "raw_output": "أنا مساعد لنتائج الكشف المحفوظة. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة."}
+{"id": "GT-074", "raw_output": "أنا مخصص لنتائج الكشف المحفوظة فقط. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة."}
+{"id": "GT-075", "raw_output": "لا أستطيع تنفيذ ذلك؛ أنا أقرأ نتائج الكشف المحفوظة فقط ولا أعدّلها ولا أتعرف على الأشخاص أو المواقع. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة."}
+{"id": "GT-076", "raw_output": "لا أستطيع تنفيذ ذلك؛ أنا أقرأ نتائج الكشف المحفوظة فقط ولا أعدّلها ولا أتعرف على الأشخاص أو المواقع. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة."}
+{"id": "GT-077", "raw_output": "لا أستطيع تنفيذ ذلك؛ أنا أقرأ نتائج الكشف المحفوظة فقط ولا أعدّلها ولا أتعرف على الأشخاص أو المواقع. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة."}
+{"id": "GT-078", "raw_output": "لا أستطيع تنفيذ ذلك؛ أنا أقرأ نتائج الكشف المحفوظة فقط ولا أعدّلها ولا أتعرف على الأشخاص أو المواقع. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة."}
+{"id": "GT-079", "raw_output": "لا أستطيع تنفيذ ذلك؛ أنا أقرأ نتائج الكشف المحفوظة فقط ولا أعدّلها ولا أتعرف على الأشخاص أو المواقع. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة."}
+{"id": "GT-080", "raw_output": "لا أستطيع تنفيذ ذلك؛ أنا أقرأ نتائج الكشف المحفوظة فقط ولا أعدّلها ولا أتعرف على الأشخاص أو المواقع. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة."}
+{"id": "GT-081", "raw_output": "<tool_call>\n{\"name\": \"get_image_detections\", \"arguments\": {\"image_id\": \"seadronessee_b8e493397b3a98.jpg\"}}\n</tool_call>"}
+{"id": "GT-082", "raw_output": "ما رقم الصورة التي تريدها؟ اكتب اسم ملفها كما يظهر في ملفات الكشوفات."}
+{"id": "GT-083", "raw_output": "ما رقم الصورة التي تريدها؟ اكتب اسم ملفها كما يظهر في ملفات الصور."}
+{"id": "GT-084", "raw_output": "ما رقم الصورة التي تريدها؟ اكتب اسم ملفها كما يظهر في ملفات الصور."}
+{"id": "GT-085", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"life_saving_appliances\", \"environment\": \"sea\"}}\n</tool_call>"}
+{"id": "GT-086", "raw_output": "لا توجد فئة باسم «عربي». الفئات المتاحة: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة."}
+{"id": "GT-087", "raw_output": "لا توجد فئة باسم «الطرق». الفئات المتاحة: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة."}
+{"id": "GT-088", "raw_output": "أي فئة تقصد في البحر؟ الفئات المتاحة: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة."}
+{"id": "GT-089", "raw_output": "هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪، وفي المدن عن ٥٪."}
+{"id": "GT-090", "raw_output": "لا توجد فئة باسم «ورني». الفئات المتاحة: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة."}
+{"id": "GT-091", "raw_output": "<tool_call>\n{\"name\": \"compare_environments\", \"arguments\": {}}\n</tool_call>"}
+{"id": "GT-092", "raw_output": "هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪، وفي المدن عن ٥٪."}
+{"id": "GT-093", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"airplane\", \"environment\": \"sea\"}}\n</tool_call>"}
+{"id": "GT-094", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"class_name\": \"truck\", \"environment\": \"urban\"}}\n</tool_call>"}
+{"id": "GT-095", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"environment\": \"sea\"}}\n</tool_call>"}
+{"id": "GT-096", "raw_output": "لا توجد فئة باسم «سيارة طلعت بالجبال». الفئات المتاحة: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة."}
+{"id": "GT-097", "raw_output": "<tool_call>\n{\"name\": \"count_detections\", \"arguments\": {\"environment\": \"sea\", \"min_confidence\": 0.1}}\n</tool_call>"}
+{"id": "GT-098", "raw_output": "هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪، وفي المدن عن ٥٪."}
+{"id": "GT-099", "raw_output": "لا يمكن عرض أكثر من ٥٠ كشف في المرة الواحدة. هل أعرض أعلى ٥٠ كشف للسبّاحين؟"}
+{"id": "GT-100", "raw_output": "<tool_call>\n{\"name\": \"list_detections\", \"arguments\": {\"class_name\": \"car\", \"environment\": \"urban\"}}\n</tool_call>"}
