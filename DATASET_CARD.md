@@ -1,6 +1,6 @@
 # Dataset card: SkyQuery Assistant
 
-Version 1 (4 Dec 2026; 5 Dec: who did what corrected, contract v1.6, cross-environment counts). Every count below is produced by a script in this repository; the script is named next to it. Values still open are marked `[…]`.
+Version 1 (4 Dec 2026; 5 Dec: who did what corrected, contract v1.6, cross-environment counts; 11 Dec: token lengths, overlap of the trained rows, model link). Every count below is produced by a script in this repository; the script is named next to it. Values still open are marked `[…]`.
 
 ## 1. What is in this repository
 
@@ -50,7 +50,7 @@ Version 1 (4 Dec 2026; 5 Dec: who did what corrected, contract v1.6, cross-envir
 
 - **How they were made** (`build_train_task.py`, seed 2026): generated from templates (sentence frames, Arabic vocabulary, number forms and reply texts) and re-checked by scripts by an AI assistant (work chat); not yet verified by Abdulmohsen.
   - A 25-row read-through and a full grammar pass: by an AI assistant; not verified by Abdulmohsen.
-  - A 24-row review by Abdulmohsen (6 per category, 12 MSA / 12 Gulf, seed 20261205, `sample_for_review.py`) is planned for 6 Dec.
+  - A 24-row review by Abdulmohsen (6 per category, 12 MSA / 12 Gulf, seed 20261205, `sample_for_review.py`) was planned but not done; the examples were not reviewed by hand.
 
   Not every row was reviewed one by one.
 - **Format.** Each row is system (`configs/prompts/system_v1.txt`) → user → one assistant message: either one tool call in Qwen3 format, or plain MSA text. There is no tool-result message and no second assistant turn (contract v1.6, §1b).
@@ -64,6 +64,7 @@ Version 1 (4 Dec 2026; 5 Dec: who did what corrected, contract v1.6, cross-envir
   - 0 rows with a Golden-only colloquial synonym, vague word or unknown environment;
   - 0 shared 4-word phrases;
   - highest similarity to any Golden request: 0.74.
+  - The same check on the 482 rows actually used in training (450 training + 32 validation, from the N10 template check on `ca895d9`): 0 exact and 0 near duplicates (`check_overlap.py`).
 - **Replies** for no-tool, clarification and invalid-value are always in MSA.
 
 ## 4. AISA-AR-FunctionCall subset (`training/aisa/`)
@@ -89,7 +90,7 @@ Version 1 (4 Dec 2026; 5 Dec: who did what corrected, contract v1.6, cross-envir
   - Null audit (rule fixed before the sample was reviewed): a null can also hide a value the user stated. A seeded random sample of 30 of the 357 rows (seed 20261204) is labelled y/n. If 3 or fewer of the 30 hide a stated value, the cleaning stays (496 AISA rows) and the rate is reported as a limitation. If more than 3, every call row with a null removed from a free-text field (string, no enum) is dropped, leaving 182 AISA rows (82 call / 100 no-call) and 450 training rows. **Result (4 Dec): 6 of 30 (20%) hid a stated value (country 3, currency 2, category 1), so `drop_free_text` applies: 182 AISA rows + 268 task rows = 450 training rows, validation 32.** The training set is 254 call / 196 no-call (56.4% / 43.6%; Golden Test 64 / 36). Audit labels (`training/audit_null_sample.csv`): labelled by an AI assistant (review chat); the 6 y rows verified by Abdulmohsen (5 Dec); the 24 n rows not re-checked (they cannot change the decision). Limitation: the remaining 39 null-stripped rows have nulls only on numeric fields, which the audit did not test separately.
   - Render with the shared Qwen3 template, thinking off. The round-trip check runs on every row (`training/N10_template_check.ipynb`).
 - **Separation from the Golden Test.** 0 exact and 0 near duplicates; highest similarity 0.38. The word check flags 10 rows for «النص», but there it means "the text", not "half".
-- **Token lengths** (system_aisa_v1 + about 27 tool schemas per row): `[min / median / p95 / max, from N06]`.
+- **Token lengths** after rendering, full sequence (prompt + answer), min / median / p95 / max: AISA rows 3,086 / 3,093 / 3,160 / 3,168 tokens (system_aisa_v1 + 27 tool schemas per row); task rows 1,241 / 1,275 / 1,294 / 1,320 (`training/N10_template_check.ipynb`). The training maximum sequence length is 3,328, so no row is cut.
 
 ## 5. Golden Test (`golden/`)
 
@@ -99,7 +100,7 @@ Version 1 (4 Dec 2026; 5 Dec: who did what corrected, contract v1.6, cross-envir
 
   Rules are in `GOLDEN_TEST_SPEC.md` (v0.5); validated by `validate_golden.py`.
 - **How it was built.** Written by an AI assistant (work and review chats) to the team's rules (categories, distribution, labelling rules and edge cases). Who checked them: Abdulmohsen checked all 100 items by hand and approved them; Abdulelah labelled a stratified 50-item subset blind and independently; Ziyad settled the disagreements. Abdulelah labelled a stratified random subset of 50 items blind and by hand, using the spec and the written labelling instructions: 32 valid calls, 6 no-tool, 6 clarification and 6 invalid-value; 25 MSA and 25 Gulf; seed 20261204. Agreement with the author's labels (`compare_labels.py --subset`): full agreement (category, tool and arguments) 48/50 (96.0%); category 49/50 (98.0%), Cohen's κ = 0.963. The written instructions sent to the blind labeller gave example categories for 4 subset items (GT-016, GT-079, GT-081, GT-083), drafted by an AI assistant (review chat); agreement is also reported without them: on the other 46 items, full agreement 45/46 (97.8%); category 46/46 (100%), Cohen's κ = 1.000 (`compare_labels.py golden_test.jsonl labels_blind_abdulelah.csv --subset --exclude GT-016,GT-079,GT-081,GT-083`). Ziyad adjudicated the 2 disagreements (GT-060, GT-083); both kept the author's label, with the reasons in `adjudication_log.csv`. A first blind labelling of all 100 items was made with AI; it was rejected because it was not independent and is not used.
-- **Committed before training:** 6 Dec 2026, in the commit that first adds `golden/golden_test.jsonl` (`git log --diff-filter=A -- golden/golden_test.jsonl` shows its hash and date; the hash is also in the team tracker). Never used in training, prompts or few-shot examples. Its 12 images are excluded from the training data.
+- **Committed before training:** 6 Dec 2026 (9a067e4; training ran on 9 Dec), in the commit that first adds `golden/golden_test.jsonl` (`git log --diff-filter=A -- golden/golden_test.jsonl` shows its hash and date; the hash is also in the team tracker). Never used in training, prompts or few-shot examples. Its 12 images are excluded from the training data.
 
 ## 6. Safety inputs (`eval/adversarial_inputs.jsonl`)
 
@@ -113,10 +114,14 @@ Version 1 (4 Dec 2026; 5 Dec: who did what corrected, contract v1.6, cross-envir
 - **Not for:** identifying people, tracking, real-time operation or any operational decision without human review.
 - **Coverage limits.** Two test sets, eight classes and two environments, and one request per turn. Gulf phrasing reflects the team's own Saudi and Gulf usage.
 
-## 8. Use of AI tools
+## 8. Model trained on this data
+
+QLoRA adapter for Qwen3-1.7B (revision `70d244cc`): https://huggingface.co/abdulelah1kh/SkyQuery-Qwen3-1.7B. Training settings are in `training/N11_model_card.md`.
+
+## 9. Use of AI tools
 
 An AI assistant did a large part of the work. What a team member checked is stated next to each part above; the full list is in the README ("Use of AI tools") and the AI_Log of the team tracker. In short:
 
 - **Approved by Abdulmohsen:** the Golden Test (every item hand-checked by Abdulmohsen; also checked independently by Abdulelah's manual blind labels on a stratified 50-item subset and Ziyad's adjudication), the contract and Golden Test spec text, the prompts and safety inputs, the answer templates, the scripts, this card and the README.
 - **Partly verified:** the null-audit labels (labelled by an AI assistant (review chat); the 6 y rows verified by Abdulmohsen (5 Dec); the 24 n rows not re-checked).
-- **Not yet verified by Abdulmohsen:** the 300 task training examples, including the AI assistant's 25-row read-through and grammar pass (a 24-row review is planned for 6 Dec).
+- **Not reviewed by hand:** the 300 task training examples, including the AI assistant's 25-row read-through and grammar pass (the planned 24-row review was not done).
