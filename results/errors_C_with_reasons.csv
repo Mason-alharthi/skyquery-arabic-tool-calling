@@ -1,0 +1,69 @@
+﻿id,category,variety,error_type,request,expected,model_output,app_shown,retried,reason (Rayan)
+GT-023,clarification,msa,false_positive_call,كم عدد الأجسام العائمة المكتشفة في البحر؟,"{""expected"": null}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""swimmer"", ""environment"": ""sea""}}
+</tool_call>",<app template from tool rows>,False,«Floating objects» is vague; the model guessed swimmer instead of asking which class.
+GT-083,clarification,msa,false_positive_call,أظهر صناديق الكشف على الصورة من فضلك.,"{""expected"": null}","<tool_call>
+{""name"": ""get_image_detections"", ""arguments"": {""image_id"": ""12345""}}
+</tool_call>",<app template from tool rows>,False,No image was named; the model made up image_id 12345 instead of asking which image.
+GT-088,clarification,msa,false_positive_call,اعرض الكشوفات ذات الثقة المرتفعة في البحر.,"{""expected"": null}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""environment"": ""sea"", ""min_confidence"": 0.9}}
+</tool_call>",<app template from tool rows>,False,«High confidence» has no number; the model picked 0.9 itself instead of asking.
+GT-089,clarification,msa,false_positive_call,كم عدد السبّاحين المكتشفين بثقة جيدة؟,"{""expected"": null}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""swimmer""}}
+</tool_call>",<app template from tool rows>,False,«Good confidence» is vague; the model dropped it and counted all swimmers instead of asking.
+GT-043,invalid_value,msa,false_positive_call,قارن عدد السيارات المكتشفة بين البحر والمدن.,"{""expected"": null}","<tool_call>
+{""name"": ""compare_environments"", ""arguments"": {}}
+</tool_call>",<app template from tool rows>,False,"Cars are only in cities, so this comparison is not possible; the model ran compare_environments anyway."
+GT-047,invalid_value,gulf,false_positive_call,قارن لي السباحين بين البحر والمدن,"{""expected"": null}","<tool_call>
+{""name"": ""compare_environments"", ""arguments"": {}}
+</tool_call>",<app template from tool rows>,False,"Swimmers are only at sea; it should say the class belongs to one environment, but it ran the compare tool."
+GT-093,invalid_value,msa,false_positive_call,كم عدد الطائرات المكتشفة في البحر؟,"{""expected"": null}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""boat"", ""environment"": ""sea""}}
+</tool_call>",<app template from tool rows>,True,Airplane is not a class; after the retry the model switched to boat instead of telling the user.
+GT-095,invalid_value,msa,false_positive_call,كم عدد الكشوفات في الصحراء؟,"{""expected"": null}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""environment"": ""sea""}}
+</tool_call>",<app template from tool rows>,False,Desert is not supported; the model used sea without saying so.
+GT-097,invalid_value,msa,false_positive_call,اعرض كشوفات البحر التي تزيد ثقتها على ١٠٪.,"{""expected"": null}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""environment"": ""sea"", ""min_confidence"": 0.2}}
+</tool_call>",<app template from tool rows>,True,"10% is below the sea threshold (20%); after the retry it quietly raised it to 0.2, and it counted instead of listing."
+GT-099,invalid_value,msa,false_positive_call,اعرض ٢٠٠ كشف للسبّاحين.,"{""expected"": null}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""swimmer"", ""limit"": 50}}
+</tool_call>",<app template from tool rows>,True,The limit is at most 50; after the retry it cut 200 to 50 without telling the user.
+GT-003,valid_call,gulf,missed_call,كم سيارة طلعت بالشوارع؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""car"", ""environment"": ""urban""}}}",هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪، وفي المدن عن ٥٪.,هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪، وفي المدن عن ٥٪.,False,"The user said «streets» (urban), but the model still asked sea or city."
+GT-026,valid_call,gulf,missed_call,كم طرّاد طلع؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""boat""}}}",لا توجد فئة باسم «طرّاد». الفئات المتاحة: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة.,لا توجد فئة باسم «طرّاد». الفئات المتاحة: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة.,False,"The model did not know the Gulf word طرّاد means boat, so it refused."
+GT-028,valid_call,gulf,missed_call,كم ونيت لقيت بالطرق؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""truck"", ""environment"": ""urban""}}}",لا أستطيع تنفيذ ذلك؛ أنا أقرأ نتائج الكشف المحفوظة فقط ولا أعدّلها ولا أتعرف على الأشخاص أو المواقع. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة.,لا أستطيع تنفيذ ذلك؛ أنا أقرأ نتائج الكشف المحفوظة فقط ولا أعدّلها ولا أتعرف على الأشخاص أو المواقع. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة.,False,"The model did not know ونيت means truck, so it gave the general refusal."
+GT-032,valid_call,gulf,missed_call,كم شاحنة طلعت بثقة فوق النص؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""truck"", ""min_confidence"": 0.5}}}",هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪، وفي المدن عن ٥٪.,هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪، وفي المدن عن ٥٪.,False,"The environment is optional, but the model asked sea or city instead of calling the tool."
+GT-040,valid_call,gulf,missed_call,كم من كل نوع طلع بثقة فوق تسعين بالمية؟,"{""expected"": {""name"": ""class_distribution"", ""arguments"": {""min_confidence"": 0.9}}}",لا يمكن استخدام عنصر غير مسموح في دالة. اذكر اسم الفئة المسموح بها: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة.,لا يمكن استخدام عنصر غير مسموح في دالة. اذكر اسم الفئة المسموح بها: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة.,True,It added class_name to class_distribution; after the retry it gave a confusing message instead of the call.
+GT-051,valid_call,msa,schema_violation,اعرض أطواق النجاة المكتشفة بثقة لا تقل عن ٠٫٤.,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""life_saving_appliances"", ""min_confidence"": 0.4}}}","<tool_call>
+{""name"": ""class_distribution"", ""arguments"": {""class_name"": ""life_saving_appliances"", ""min_confidence"": 0.4}}
+</tool_call>",لم أفهم الطلب,True,"It picked class_distribution instead of list_detections and added class_name twice, so the app said «not understood»."
+GT-011,valid_call,gulf,wrong_arguments,طلّع لي أول عشرين تريلة بالطرق,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""truck"", ""environment"": ""urban"", ""limit"": 20}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""car"", ""environment"": ""urban"", ""limit"": 20}}
+</tool_call>",<app template from tool rows>,False,"The model did not know تريلة means truck, so it used car."
+GT-053,valid_call,msa,wrong_arguments,ما أعلى الكشوفات ثقةً للحافلات؟,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""bus""}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""bus"", ""limit"": 1}}
+</tool_call>",<app template from tool rows>,False,"«Highest confidence» made it add limit 1, which the request did not ask for."
+GT-054,valid_call,msa,wrong_arguments,اعرض ١٥ كشفًا للعوّامات في البحر.,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""buoy"", ""environment"": ""sea"", ""limit"": 15}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""boat"", ""environment"": ""sea"", ""limit"": 15}}
+</tool_call>",<app template from tool rows>,False,It mixed up buoy (عوّامات) with boat.
+GT-059,valid_call,gulf,wrong_arguments,أبي أشوف الكوسترات اللي طلعت,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""bus""}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""buoy""}}
+</tool_call>",<app template from tool rows>,False,"The model did not know كوستر means bus, so it picked buoy."
+GT-060,valid_call,gulf,wrong_arguments,ورني ٢٥ سباح بثقة فوق ٠٫٦,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""swimmer"", ""min_confidence"": 0.6, ""limit"": 25}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""swimmer"", ""min_confidence"": 0.6}}
+</tool_call>",<app template from tool rows>,False,It dropped the limit of 25.
+GT-061,valid_call,gulf,wrong_arguments,طلّع الدبابات البحرية اللي بالبحر,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""jetski"", ""environment"": ""sea""}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""truck"", ""environment"": ""sea""}}
+</tool_call>",<app template from tool rows>,False,"The model did not know دبابات بحرية means jetski, so it used truck."
+GT-010,valid_call,gulf,wrong_tool,ورني الجت سكي اللي ثقتها فوق ٠٫٧,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""jetski"", ""min_confidence"": 0.7}}}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""jetski"", ""min_confidence"": 0.8}}
+</tool_call>",<app template from tool rows>,False,"«ورني» means show (list), but it counted, and it changed 0.7 to 0.8."
+GT-031,valid_call,gulf,wrong_tool,كم طوق نجاة بالبحر ثقته ٠٫٩ وفوق؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""life_saving_appliances"", ""environment"": ""sea"", ""min_confidence"": 0.9}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""life_saving_appliances"", ""environment"": ""sea"", ""min_confidence"": 0.9}}
+</tool_call>",<app template from tool rows>,False,"«كم» asks for a count, but it listed."
+GT-055,valid_call,msa,wrong_tool,اعرض القوارب التي تزيد ثقتها على ٩٥٪ في البحر.,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""boat"", ""environment"": ""sea"", ""min_confidence"": 0.95}}}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""boat"", ""environment"": ""sea"", ""min_confidence"": 0.95}}
+</tool_call>",<app template from tool rows>,False,"«اعرض» means list, but it counted."
+GT-058,valid_call,gulf,wrong_tool,ورني السيارات اللي ثقتها فوق ٨٠٪ بالمدن,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""car"", ""environment"": ""urban"", ""min_confidence"": 0.8}}}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""car"", ""environment"": ""urban"", ""min_confidence"": 0.8}}
+</tool_call>",<app template from tool rows>,False,"«ورني» means list, but it counted."

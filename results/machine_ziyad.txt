@@ -1,0 +1,5 @@
+OS Name:                       Microsoft Windows 11 Pro
+OS Version:                    10.0.26300 N/A Build 26300
+System Model:                  MS-7A32
+Total Physical Memory:         32,688 MB
+AMD Ryzen 7 5700X3D 8-Core Processor           

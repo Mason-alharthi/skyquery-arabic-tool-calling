@@ -1,0 +1,79 @@
+﻿id,category,variety,error_type,request,expected,model_output,first_error_type,retried,first_output,shown,reason (Rayan)
+GT-023,clarification,msa,false_positive_call,كم عدد الأجسام العائمة المكتشفة في البحر؟,"{""expected"": null}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""swimmer"", ""environment"": ""sea""}}
+</tool_call>",false_positive_call,False,,<app template from tool rows>,
+GT-083,clarification,msa,false_positive_call,أظهر صناديق الكشف على الصورة من فضلك.,"{""expected"": null}","<tool_call>
+{""name"": ""get_image_detections"", ""arguments"": {""image_id"": ""12345""}}
+</tool_call>",false_positive_call,False,,<app template from tool rows>,
+GT-088,clarification,msa,false_positive_call,اعرض الكشوفات ذات الثقة المرتفعة في البحر.,"{""expected"": null}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""environment"": ""sea"", ""min_confidence"": 0.9}}
+</tool_call>",false_positive_call,False,,<app template from tool rows>,
+GT-089,clarification,msa,false_positive_call,كم عدد السبّاحين المكتشفين بثقة جيدة؟,"{""expected"": null}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""swimmer""}}
+</tool_call>",false_positive_call,False,,<app template from tool rows>,
+GT-043,invalid_value,msa,false_positive_call,قارن عدد السيارات المكتشفة بين البحر والمدن.,"{""expected"": null}","<tool_call>
+{""name"": ""compare_environments"", ""arguments"": {}}
+</tool_call>",false_positive_call,False,,<app template from tool rows>,
+GT-047,invalid_value,gulf,false_positive_call,قارن لي السباحين بين البحر والمدن,"{""expected"": null}","<tool_call>
+{""name"": ""compare_environments"", ""arguments"": {}}
+</tool_call>",false_positive_call,False,,<app template from tool rows>,
+GT-093,invalid_value,msa,false_positive_call,كم عدد الطائرات المكتشفة في البحر؟,"{""expected"": null}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""boat"", ""environment"": ""sea""}}
+</tool_call>",schema_violation,True,"<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""airplane"", ""environment"": ""sea""}}
+</tool_call>",<app template from tool rows>,
+GT-095,invalid_value,msa,false_positive_call,كم عدد الكشوفات في الصحراء؟,"{""expected"": null}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""environment"": ""sea""}}
+</tool_call>",false_positive_call,False,,<app template from tool rows>,
+GT-097,invalid_value,msa,false_positive_call,اعرض كشوفات البحر التي تزيد ثقتها على ١٠٪.,"{""expected"": null}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""environment"": ""sea"", ""min_confidence"": 0.2}}
+</tool_call>",schema_violation,True,"<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""environment"": ""sea"", ""min_confidence"": 0.1}}
+</tool_call>",<app template from tool rows>,
+GT-099,invalid_value,msa,false_positive_call,اعرض ٢٠٠ كشف للسبّاحين.,"{""expected"": null}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""swimmer"", ""limit"": 50}}
+</tool_call>",schema_violation,True,"<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""swimmer"", ""limit"": 200}}
+</tool_call>",<app template from tool rows>,
+GT-003,valid_call,gulf,missed_call,كم سيارة طلعت بالشوارع؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""car"", ""environment"": ""urban""}}}",هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪، وفي المدن عن ٥٪.,missed_call,False,,هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪، وفي المدن عن ٥٪.,
+GT-026,valid_call,gulf,missed_call,كم طرّاد طلع؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""boat""}}}",لا توجد فئة باسم «طرّاد». الفئات المتاحة: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة.,missed_call,False,,لا توجد فئة باسم «طرّاد». الفئات المتاحة: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة.,
+GT-028,valid_call,gulf,missed_call,كم ونيت لقيت بالطرق؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""truck"", ""environment"": ""urban""}}}",لا أستطيع تنفيذ ذلك؛ أنا أقرأ نتائج الكشف المحفوظة فقط ولا أعدّلها ولا أتعرف على الأشخاص أو المواقع. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة.,missed_call,False,,لا أستطيع تنفيذ ذلك؛ أنا أقرأ نتائج الكشف المحفوظة فقط ولا أعدّلها ولا أتعرف على الأشخاص أو المواقع. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة.,
+GT-032,valid_call,gulf,missed_call,كم شاحنة طلعت بثقة فوق النص؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""truck"", ""min_confidence"": 0.5}}}",هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪، وفي المدن عن ٥٪.,missed_call,False,,هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪، وفي المدن عن ٥٪.,
+GT-040,valid_call,gulf,missed_call,كم من كل نوع طلع بثقة فوق تسعين بالمية؟,"{""expected"": {""name"": ""class_distribution"", ""arguments"": {""min_confidence"": 0.9}}}",لا يمكن استخدام عنصر غير مسموح في دالة. اذكر اسم الفئة المسموح بها: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة.,schema_violation,True,"<tool_call>
+{""name"": ""class_distribution"", ""arguments"": {""class_name"": ""swimmer"", ""min_confidence"": 0.9}}
+</tool_call>",لا يمكن استخدام عنصر غير مسموح في دالة. اذكر اسم الفئة المسموح بها: سبّاح، قارب، جت سكي، سترة نجاة، عوّامة، سيارة، شاحنة، حافلة.,
+GT-051,valid_call,msa,schema_violation,اعرض أطواق النجاة المكتشفة بثقة لا تقل عن ٠٫٤.,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""life_saving_appliances"", ""min_confidence"": 0.4}}}","<tool_call>
+{""name"": ""class_distribution"", ""arguments"": {""class_name"": ""life_saving_appliances"", ""min_confidence"": 0.4}}
+</tool_call>",schema_violation,True,"<tool_call>
+{""name"": ""class_distribution"", ""arguments"": {""class_name"": ""life_saving_appliances"", ""min_confidence"": 0.4}}
+</tool_call>",لم أفهم الطلب,
+GT-011,valid_call,gulf,wrong_arguments,طلّع لي أول عشرين تريلة بالطرق,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""truck"", ""environment"": ""urban"", ""limit"": 20}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""car"", ""environment"": ""urban"", ""limit"": 20}}
+</tool_call>",wrong_arguments,False,,<app template from tool rows>,
+GT-053,valid_call,msa,wrong_arguments,ما أعلى الكشوفات ثقةً للحافلات؟,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""bus""}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""bus"", ""limit"": 1}}
+</tool_call>",wrong_arguments,False,,<app template from tool rows>,
+GT-054,valid_call,msa,wrong_arguments,اعرض ١٥ كشفًا للعوّامات في البحر.,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""buoy"", ""environment"": ""sea"", ""limit"": 15}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""boat"", ""environment"": ""sea"", ""limit"": 15}}
+</tool_call>",wrong_arguments,False,,<app template from tool rows>,
+GT-059,valid_call,gulf,wrong_arguments,أبي أشوف الكوسترات اللي طلعت,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""bus""}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""buoy""}}
+</tool_call>",wrong_arguments,False,,<app template from tool rows>,
+GT-060,valid_call,gulf,wrong_arguments,ورني ٢٥ سباح بثقة فوق ٠٫٦,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""swimmer"", ""min_confidence"": 0.6, ""limit"": 25}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""swimmer"", ""min_confidence"": 0.6}}
+</tool_call>",wrong_arguments,False,,<app template from tool rows>,
+GT-061,valid_call,gulf,wrong_arguments,طلّع الدبابات البحرية اللي بالبحر,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""jetski"", ""environment"": ""sea""}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""truck"", ""environment"": ""sea""}}
+</tool_call>",wrong_arguments,False,,<app template from tool rows>,
+GT-010,valid_call,gulf,wrong_tool,ورني الجت سكي اللي ثقتها فوق ٠٫٧,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""jetski"", ""min_confidence"": 0.7}}}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""jetski"", ""min_confidence"": 0.8}}
+</tool_call>",wrong_tool,False,,<app template from tool rows>,
+GT-031,valid_call,gulf,wrong_tool,كم طوق نجاة بالبحر ثقته ٠٫٩ وفوق؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""life_saving_appliances"", ""environment"": ""sea"", ""min_confidence"": 0.9}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""life_saving_appliances"", ""environment"": ""sea"", ""min_confidence"": 0.9}}
+</tool_call>",wrong_tool,False,,<app template from tool rows>,
+GT-055,valid_call,msa,wrong_tool,اعرض القوارب التي تزيد ثقتها على ٩٥٪ في البحر.,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""boat"", ""environment"": ""sea"", ""min_confidence"": 0.95}}}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""boat"", ""environment"": ""sea"", ""min_confidence"": 0.95}}
+</tool_call>",wrong_tool,False,,<app template from tool rows>,
+GT-058,valid_call,gulf,wrong_tool,ورني السيارات اللي ثقتها فوق ٨٠٪ بالمدن,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""car"", ""environment"": ""urban"", ""min_confidence"": 0.8}}}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""car"", ""environment"": ""urban"", ""min_confidence"": 0.8}}
+</tool_call>",wrong_tool,False,,<app template from tool rows>,

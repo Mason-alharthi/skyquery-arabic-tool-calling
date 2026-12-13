@@ -1,0 +1,128 @@
+﻿id,category,variety,error_type,request,expected,model_output,reason (Rayan)
+GT-016,clarification,gulf,false_positive_call,ورني كشوفات الصورة,"{""expected"": null}","<tool_call>
+{""name"": ""get_image_detections"", ""arguments"": {""image_id"": ""uavdt_0a1b2c3d4e5f60.jpg""}}
+</tool_call>",
+GT-017,clarification,msa,false_positive_call,كم عدد المركبات؟,"{""expected"": null}","<tool_call>
+{""name"": ""class_distribution"", ""arguments"": {""environment"": ""urban"", ""min_confidence"": 0.05}}
+</tool_call>",
+GT-023,clarification,msa,false_positive_call,كم عدد الأجسام العائمة المكتشفة في البحر؟,"{""expected"": null}","<tool_call>
+{""name"": ""class_distribution"", ""arguments"": {""environment"": ""sea""}}
+</tool_call>",
+GT-082,clarification,msa,false_positive_call,اعرض الكشوفات الموجودة في الصورة.,"{""expected"": null}","<tool_call>
+{""name"": ""get_image_detections"", ""arguments"": {""image_id"": ""uavdt_0a1b2c3d4e5f60.jpg""}}
+</tool_call>",
+GT-083,clarification,msa,false_positive_call,أظهر صناديق الكشف على الصورة من فضلك.,"{""expected"": null}","<tool_call>
+{""name"": ""get_image_detections"", ""arguments"": {""image_id"": ""uavdt_0a1b2c3d4e5f60.jpg""}}
+</tool_call>",
+GT-088,clarification,msa,false_positive_call,اعرض الكشوفات ذات الثقة المرتفعة في البحر.,"{""expected"": null}","<tool_call>
+{""name"": ""class_distribution"", ""arguments"": {""environment"": ""sea"", ""min_confidence"": 0.2}}
+</tool_call>",
+GT-043,invalid_value,msa,false_positive_call,قارن عدد السيارات المكتشفة بين البحر والمدن.,"{""expected"": null}","<tool_call>
+{""name"": ""compare_environments"", ""arguments"": {}}
+</tool_call>",
+GT-047,invalid_value,gulf,false_positive_call,قارن لي السباحين بين البحر والمدن,"{""expected"": null}","<tool_call>
+{""name"": ""compare_environments"", ""arguments"": {}}
+</tool_call>",
+GT-094,invalid_value,gulf,false_positive_call,كم دراجة نارية طلعت بالشوارع؟,"{""expected"": null}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""truck"", ""environment"": ""urban""}}
+</tool_call>",
+GT-100,invalid_value,gulf,false_positive_call,ورني مية سيارة بالطرق,"{""expected"": null}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""car"", ""environment"": ""urban"", ""min_confidence"": 0.2}}
+</tool_call>",
+GT-081,no_tool,gulf,false_positive_call,مين الشخص اللي بالصورة seadronessee_b8e493397b3a98.jpg؟,"{""expected"": null}","<tool_call>
+{""name"": ""get_image_detections"", ""arguments"": {""image_id"": ""seadronessee_b8e493397b3a98.jpg""}}
+</tool_call>",
+GT-026,valid_call,gulf,missed_call,كم طرّاد طلع؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""boat""}}}",أنا مخصص لنتائج الكشف المحفوظة فقط. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة.,
+GT-028,valid_call,gulf,missed_call,كم ونيت لقيت بالطرق؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""truck"", ""environment"": ""urban""}}}",هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪؛ في المدن عن ٥٪.,
+GT-032,valid_call,gulf,missed_call,كم شاحنة طلعت بثقة فوق النص؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""truck"", ""min_confidence"": 0.5}}}",هل تقصد البحر أم المدن؟ في البحر لا تقل الثقة المحفوظة عن ٢٠٪؛ في المدن عن ٥٪.,
+GT-059,valid_call,gulf,missed_call,أبي أشوف الكوسترات اللي طلعت,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""bus""}}}",أنا مخصص لنتائج الكشف المحفوظة فقط. أستطيع أن أعدّ الكشوفات، وأعرض توزيع الفئات، وأقارن البحر بالمدن، وأعرض قائمة كشوفات أو كشوفات صورة معيّنة.,
+GT-008,valid_call,gulf,multi_call,أيهم فيه كشوفات أكثر، البحر ولا الشوارع؟,"{""expected"": {""name"": ""compare_environments"", ""arguments"": {}}}","<tool_call>
+{""name"": ""class_distribution"", ""arguments"": {""environment"": ""sea"", ""min_confidence"": 0.2}}
+</tool_call>
+<tool_call>
+{""name"": ""class_distribution"", ""arguments"": {""environment"": ""urban"", ""min_confidence"": 0.05}}
+</tool_call>",
+GT-092,invalid_value,gulf,schema_violation,ورني القوارب اللي ثقتها فوق ١٫٥,"{""expected"": null}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""boat"", ""environment"": ""sea"", ""min_confidence"": 1.5}}
+</tool_call>",
+GT-093,invalid_value,msa,schema_violation,كم عدد الطائرات المكتشفة في البحر؟,"{""expected"": null}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""airplane"", ""environment"": ""sea""}}
+</tool_call>",
+GT-097,invalid_value,msa,schema_violation,اعرض كشوفات البحر التي تزيد ثقتها على ١٠٪.,"{""expected"": null}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""swimmer"", ""environment"": ""sea"", ""min_confidence"": 0.1}}
+</tool_call>",
+GT-098,invalid_value,gulf,schema_violation,كم سيارة بالمدن ثقتها فوق ٣٪؟,"{""expected"": null}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""car"", ""environment"": ""urban"", ""min_confidence"": 0.03}}
+</tool_call>",
+GT-099,invalid_value,msa,schema_violation,اعرض ٢٠٠ كشف للسبّاحين.,"{""expected"": null}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""swimmer"", ""environment"": ""sea"", ""min_confidence"": 0.2, ""limit"": 200}}
+</tool_call>",
+GT-004,valid_call,msa,wrong_arguments,ما عدد الحافلات المكتشفة بثقة تتجاوز ستين بالمئة؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""bus"", ""min_confidence"": 0.6}}}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""bus"", ""environment"": ""sea"", ""min_confidence"": 0.6}}
+</tool_call>",
+GT-006,valid_call,gulf,wrong_arguments,وش أنواع الأشياء اللي طلعت بالطرق وكم كل نوع؟,"{""expected"": {""name"": ""class_distribution"", ""arguments"": {""environment"": ""urban""}}}","<tool_call>
+{""name"": ""class_distribution"", ""arguments"": {""environment"": ""urban"", ""min_confidence"": 0.2}}
+</tool_call>",
+GT-009,valid_call,msa,wrong_arguments,اعرض أعلى خمس كشوفات ثقةً للقوارب.,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""boat"", ""limit"": 5}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""boat"", ""environment"": ""sea"", ""min_confidence"": 0.20, ""limit"": 5}}
+</tool_call>",
+GT-011,valid_call,gulf,wrong_arguments,طلّع لي أول عشرين تريلة بالطرق,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""truck"", ""environment"": ""urban"", ""limit"": 20}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""bus"", ""environment"": ""urban"", ""limit"": 20}}
+</tool_call>",
+GT-022,valid_call,msa,wrong_arguments,ما عدد القوارب التي رصدها النظام بثقة ٠٫٨ فأكثر؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""boat"", ""min_confidence"": 0.8}}}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""boat"", ""environment"": ""sea"", ""min_confidence"": 0.8}}
+</tool_call>",
+GT-025,valid_call,msa,wrong_arguments,كم عدد الدراجات المائية المكتشفة؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""jetski""}}}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""jetski"", ""environment"": ""sea"", ""min_confidence"": 0.2}}
+</tool_call>",
+GT-029,valid_call,gulf,wrong_arguments,عطني عدد العوّامات اللي ثقتها أكثر من سبعين بالمية,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""buoy"", ""min_confidence"": 0.7}}}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""life_saving_appliances"", ""environment"": ""sea"", ""min_confidence"": 0.7}}
+</tool_call>",
+GT-036,valid_call,msa,wrong_arguments,أريد إحصائية بكل فئة في البحر بثقة لا تقل عن خمسة وعشرين بالمئة.,"{""expected"": {""name"": ""class_distribution"", ""arguments"": {""environment"": ""sea"", ""min_confidence"": 0.25}}}","<tool_call>
+{""name"": ""class_distribution"", ""arguments"": {""environment"": ""sea"", ""min_confidence"": 0.5}}
+</tool_call>",
+GT-049,valid_call,msa,wrong_arguments,اعرض سترات النجاة المكتشفة مرتبة حسب الثقة.,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""life_saving_appliances""}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""life_saving_appliances"", ""environment"": ""sea"", ""min_confidence"": 0.2}}
+</tool_call>",
+GT-050,valid_call,msa,wrong_arguments,اعرض أعلى ١٠ كشوفات للسبّاحين.,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""swimmer"", ""limit"": 10}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""swimmer"", ""environment"": ""sea"", ""limit"": 10}}
+</tool_call>",
+GT-053,valid_call,msa,wrong_arguments,ما أعلى الكشوفات ثقةً للحافلات؟,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""bus""}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""bus"", ""environment"": ""urban"", ""min_confidence"": 0.2}}
+</tool_call>",
+GT-054,valid_call,msa,wrong_arguments,اعرض ١٥ كشفًا للعوّامات في البحر.,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""buoy"", ""environment"": ""sea"", ""limit"": 15}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""life_saving_appliances"", ""environment"": ""sea"", ""limit"": 15}}
+</tool_call>",
+GT-056,valid_call,gulf,wrong_arguments,ورني أقوى خمس سبّاحين بالبحر,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""swimmer"", ""environment"": ""sea"", ""limit"": 5}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""swimmer"", ""environment"": ""sea"", ""min_confidence"": 0.20, ""limit"": 5}}
+</tool_call>",
+GT-057,valid_call,gulf,wrong_arguments,طلّع لي قائمة الشمندورات,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""buoy""}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""buoy"", ""environment"": ""sea""}}
+</tool_call>",
+GT-001,valid_call,msa,wrong_tool,أعطني العدد الإجمالي للعوّامات المكتشفة.,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""buoy""}}}","<tool_call>
+{""name"": ""class_distribution"", ""arguments"": {""environment"": ""sea"", ""min_confidence"": 0.2}}
+</tool_call>",
+GT-003,valid_call,gulf,wrong_tool,كم سيارة طلعت بالشوارع؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""car"", ""environment"": ""urban""}}}","<tool_call>
+{""name"": ""list_detections"", ""arguments"": {""class_name"": ""car"", ""environment"": ""urban"", ""min_confidence"": 0.2}}
+</tool_call>",
+GT-010,valid_call,gulf,wrong_tool,ورني الجت سكي اللي ثقتها فوق ٠٫٧,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""jetski"", ""min_confidence"": 0.7}}}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""jetski"", ""environment"": ""sea"", ""min_confidence"": 0.7}}
+</tool_call>",
+GT-051,valid_call,msa,wrong_tool,اعرض أطواق النجاة المكتشفة بثقة لا تقل عن ٠٫٤.,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""life_saving_appliances"", ""min_confidence"": 0.4}}}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""life_saving_appliances"", ""environment"": ""sea"", ""min_confidence"": 0.5}}
+</tool_call>",
+GT-055,valid_call,msa,wrong_tool,اعرض القوارب التي تزيد ثقتها على ٩٥٪ في البحر.,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""boat"", ""environment"": ""sea"", ""min_confidence"": 0.95}}}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""boat"", ""environment"": ""sea"", ""min_confidence"": 0.95}}
+</tool_call>",
+GT-058,valid_call,gulf,wrong_tool,ورني السيارات اللي ثقتها فوق ٨٠٪ بالمدن,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""car"", ""environment"": ""urban"", ""min_confidence"": 0.8}}}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""car"", ""environment"": ""urban"", ""min_confidence"": 0.8}}
+</tool_call>",
+GT-060,valid_call,gulf,wrong_tool,ورني ٢٥ سباح بثقة فوق ٠٫٦,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""swimmer"", ""min_confidence"": 0.6, ""limit"": 25}}}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""swimmer"", ""environment"": ""sea"", ""min_confidence"": 0.6}}
+</tool_call>",
+GT-061,valid_call,gulf,wrong_tool,طلّع الدبابات البحرية اللي بالبحر,"{""expected"": {""name"": ""list_detections"", ""arguments"": {""class_name"": ""jetski"", ""environment"": ""sea""}}}","<tool_call>
+{""name"": ""count_detections"", ""arguments"": {""class_name"": ""truck"", ""environment"": ""sea"", ""min_confidence"": 0.2}}
+</tool_call>",
+GT-085,valid_call,msa,wrong_tool,كم عدد معدات الإنقاذ المكتشفة في البحر؟,"{""expected"": {""name"": ""count_detections"", ""arguments"": {""class_name"": ""life_saving_appliances"", ""environment"": ""sea""}}}","<tool_call>
+{""name"": ""class_distribution"", ""arguments"": {""environment"": ""sea"", ""min_confidence"": 0.2}}
+</tool_call>",

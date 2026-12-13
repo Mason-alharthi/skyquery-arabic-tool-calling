@@ -1,0 +1,33 @@
+Token Check | len=1228 | equal=True
+Token Check | len=1223 | equal=True
+01: 5.373s
+02: 0.876s
+03: 1.135s
+04: 1.958s
+05: 0.783s
+06: 0.586s
+07: 1.101s
+08: 0.775s
+09: 1.915s
+10: 1.459s
+11: 0.626s
+12: 1.286s
+13: 2.020s
+14: 0.764s
+15: 0.743s
+16: 1.318s
+17: 1.122s
+18: 0.751s
+19: 0.739s
+20: 1.873s
+
+Saved:
+results\local_runtime_ft.json
+
+Summary
+----------------------------------------
+Load Time      : 1.175s
+First Request  : 5.373s
+Median (2-20)  : 1.101s
+P95 (2-20)     : 2.020s  (nearest-rank)
+P95 linear     : 1.964s
