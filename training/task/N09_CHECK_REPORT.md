@@ -25,7 +25,7 @@ Date: 4 Dec 2026 (5 Dec: who did what corrected, p95 from `jaccard_stats.py`) ·
 Earlier runs flagged 18 rows, and then 2 more, that shared Golden sentence frames (confidence phrasings and an environment-comparison phrasing). Those frames were rewritten before the final run. The frames are not quoted here, so this public file carries no Golden wording.
 
 ## How the data was made
-Generated from templates and re-checked by scripts by an AI assistant (work chat); not yet verified by Abdulmohsen. A 25-row read-through and a full grammar pass (number agreement, لـ + article, human plurals): by an AI assistant; not verified by Abdulmohsen. A 24-row review by Abdulmohsen (6 per category, 12 MSA / 12 Gulf, seed 20261205, `sample_for_review.py`) is planned for 6 Dec. Not every row was reviewed one by one.
+Generated from templates and re-checked by scripts by an AI assistant (work chat); not reviewed by hand; approved by Abdulmohsen (13 Dec). A 25-row read-through and a full grammar pass (number agreement, لـ + article, human plurals): by an AI assistant. The planned 24-row review by Abdulmohsen (6 per category, 12 MSA / 12 Gulf, seed 20261205, `sample_for_review.py`) was not done. Not every row was reviewed one by one.
 
 ## Rebuild with tools_v1.2.json (5 Dec)
 

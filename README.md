@@ -71,7 +71,7 @@ data/           CSV build script, checks, detections.csv, images.csv, checksums
                 (raw P09 predictions stay on the team's Drive, not in this repo)
 golden/         Golden Test (committed 6 Dec, 9a067e4, before training), spec, blind labels and scripts
 training/       N10 notebooks (template check, QLoRA training), N11 model card
-report/         final report PDF (SkyQuery_NLP_Report_final.pdf, report rev 328, approved by Abdulmohsen 13 Dec)
+report/         final report PDF (SkyQuery_NLP_Report_final.pdf, approved by Abdulmohsen 13 Dec)
 training/task/  task-specific training examples and overlap checks
 training/aisa/  AISA-AR-FunctionCall subset IDs
 eval/           eval.py, output generation for A/B (generate_outputs.py) and C (generate_outputs_C.py), safety inputs

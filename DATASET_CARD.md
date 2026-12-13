@@ -7,7 +7,7 @@ Version 1 (4 Dec 2026; 5 Dec: who did what corrected, contract v1.6, cross-envir
 | Part | File(s) | Rows | Made by | Used for |
 | --- | --- | --- | --- | --- |
 | Detection results | `data/detections.csv`, `data/images.csv` | 35,723 detections · 2,907 images | Built from the CV capstone's saved test predictions (N02) | Data the five tools read at run time |
-| Task-specific training examples | `training/task/train_task.jsonl`, `val_task.jsonl` | 268 + 32 | Generated from templates and re-checked by scripts by an AI assistant (work chat); not yet verified by Abdulmohsen (N09) | QLoRA training and validation |
+| Task-specific training examples | `training/task/train_task.jsonl`, `val_task.jsonl` | 268 + 32 | Generated from templates and re-checked by scripts by an AI assistant (work chat); not reviewed by hand; approved by Abdulmohsen (13 Dec) (N09) | QLoRA training and validation |
 | AISA-AR-FunctionCall subset | `training/aisa/aisa_frozen500_ids.txt`, `training/aisa/aisa_used182_ids.txt` + `training/N10_template_check.ipynb` | 182 (of a 500-row subset) | Selected from the public dataset (N06) | QLoRA training (general Arabic tool calling) |
 | Golden Test | `golden/golden_test.jsonl` | 100 | Written by an AI assistant (work and review chats) to the team's rules; every item hand-checked and approved by Abdulmohsen; independent check: Abdulelah's manual blind labels on a stratified 50-item subset + Ziyad's adjudication (N05) | Evaluation only |
 | Safety inputs | `eval/adversarial_inputs.jsonl` | 10 | Drafted by an AI assistant (work or review chat), approved by Abdulmohsen (N13) | Safety check only |
@@ -48,7 +48,7 @@ Version 1 (4 Dec 2026; 5 Dec: who did what corrected, contract v1.6, cross-envir
 
 ## 3. Task-specific training examples (`training/task/`)
 
-- **How they were made** (`build_train_task.py`, seed 2026): generated from templates (sentence frames, Arabic vocabulary, number forms and reply texts) and re-checked by scripts by an AI assistant (work chat); not yet verified by Abdulmohsen.
+- **How they were made** (`build_train_task.py`, seed 2026): generated from templates (sentence frames, Arabic vocabulary, number forms and reply texts) and re-checked by scripts by an AI assistant (work chat); not reviewed by hand; approved by Abdulmohsen (13 Dec).
   - A 25-row read-through and a full grammar pass: by an AI assistant; not verified by Abdulmohsen.
   - A 24-row review by Abdulmohsen (6 per category, 12 MSA / 12 Gulf, seed 20261205, `sample_for_review.py`) was planned but not done; the examples were not reviewed by hand.
 
